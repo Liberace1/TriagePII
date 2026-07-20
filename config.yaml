@@ -1,0 +1,5 @@
+# TriagePII configuration. CLI flags override these per run.
+mask_findings: true        # mask sensitive values in ALL outputs unless --unmask
+entropy_threshold: 4.0     # bits/char; tokens at/above this may be generic secrets
+entropy_min_length: 16     # shortest token considered for entropy / decoding
+decode_depth: 3            # max recursive decode layers before giving up

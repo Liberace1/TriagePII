@@ -1,0 +1,4 @@
+# false-positive trap: high-entropy strings that are NOT secrets
+2026-07-03 09:00:00 INFO  git commit=9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08
+2026-07-03 09:00:01 INFO  asset etag=d41d8cd98f00b204e9800998ecf8427e
+2026-07-03 09:00:02 INFO  request_id=550e8400-e29b-41d4-a716-446655440000

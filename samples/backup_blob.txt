@@ -1,0 +1,2 @@
+# opaque backup segment (synthetic high-entropy blob, decodes to binary)
+95kTbg55G3Z7+1uV/iSYaJYbmX38Z4ZKDp4kHPVZh2VxmIM9CIy5HCAMXjLGjQ/8

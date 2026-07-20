@@ -1,0 +1,3 @@
+id,name,email,card,note
+1,Test User,test.user@example.com,4111111111111111,synthetic Visa test card (Luhn-valid, maps to no real account)
+2,Sample Person,sample@example.org,5555555555554444,synthetic Mastercard test card (Luhn-valid, not real)

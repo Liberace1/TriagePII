@@ -1,0 +1,3 @@
+2026-07-04 07:00:00 INFO  service=triage-web version=1.4.2 started ok
+2026-07-04 07:00:01 INFO  healthcheck ok latency=12ms host=app-node-3
+2026-07-04 07:00:05 INFO  cache warm entries=1024 region=us-east-1

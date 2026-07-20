@@ -1,0 +1,5 @@
+2026-07-01 08:22:11 INFO  session start user=jane.doe@example.com id=4501 host=app-node-3
+2026-07-01 08:22:13 WARN  reconciliation record ssn=123-45-6789 name=Jane Doe
+2026-07-01 08:22:14 INFO  callback phone=415-555-0132 status=queued
+2026-07-01 08:23:02 ERROR deploy used aws_key=AKIAIOSFODNN7EXAMPLE region=us-east-1
+2026-07-01 08:23:20 DEBUG issued session jwt=eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0In0.abc123def456ghi789

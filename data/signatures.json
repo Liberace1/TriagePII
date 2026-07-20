@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "note": "Named PII and secret patterns. Extensible: add an object here and it is picked up automatically.",
+  "signatures": [
+    {
+      "id": "aws_access_key",
+      "name": "AWS Access Key ID",
+      "category": "secret_live",
+      "regex": "\\bAKIA[0-9A-Z]{16}\\b",
+      "severity": "high",
+      "score": 45,
+      "reason": "Live-format AWS access key ID exposed in plaintext.",
+      "mask": "keyid"
+    },
+    {
+      "id": "github_token",
+      "name": "GitHub Personal Access Token",
+      "category": "secret_live",
+      "regex": "\\bghp_[A-Za-z0-9]{36}\\b",
+      "severity": "high",
+      "score": 45,
+      "reason": "Live-format GitHub personal access token exposed in plaintext.",
+      "mask": "keyid"
+    },
+    {
+      "id": "stripe_key",
+      "name": "Stripe Live Secret Key",
+      "category": "secret_live",
+      "regex": "\\bsk_live_[0-9A-Za-z]{16,}\\b",
+      "severity": "high",
+      "score": 45,
+      "reason": "Live-format Stripe secret key exposed in plaintext.",
+      "mask": "keyid"
+    },
+    {
+      "id": "private_key",
+      "name": "Private Key Header",
+      "category": "secret_live",
+      "regex": "-----BEGIN (?:RSA |EC |OPENSSH |DSA |PGP )?PRIVATE KEY-----",
+      "severity": "high",
+      "score": 45,
+      "reason": "Private key material embedded in the file.",
+      "mask": "redact"
+    },
+    {
+      "id": "ssn",
+      "name": "US Social Security Number",
+      "category": "pii_gov_id",
+      "regex": "\\b(?!000|666|9\\d\\d)[0-8]\\d\\d-(?!00)\\d\\d-(?!0000)\\d{4}\\b",
+      "validator": "ssn",
+      "severity": "high",
+      "score": 40,
+      "reason": "Government ID (US SSN) exposed in plaintext.",
+      "mask": "last4"
+    },
+    {
+      "id": "credit_card",
+      "name": "Credit Card Number",
+      "category": "pii_financial",
+      "regex": "\\b\\d(?:[ -]?\\d){12,18}\\b",
+      "validator": "luhn",
+      "severity": "high",
+      "score": 40,
+      "reason": "Financial PII (Luhn-valid card number) exposed in plaintext.",
+      "mask": "last4"
+    },
+    {
+      "id": "jwt",
+      "name": "JSON Web Token",
+      "category": "secret_token",
+      "regex": "\\beyJ[A-Za-z0-9_-]{5,}\\.[A-Za-z0-9_-]{5,}\\.[A-Za-z0-9_-]{5,}\\b",
+      "severity": "medium",
+      "score": 20,
+      "reason": "JSON Web Token exposed; may carry a live session or claims.",
+      "mask": "prefix"
+    },
+    {
+      "id": "email",
+      "name": "Email Address",
+      "category": "pii_contact",
+      "regex": "\\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}\\b",
+      "severity": "low",
+      "score": 8,
+      "reason": "Contact PII (email address) present.",
+      "mask": "email"
+    },
+    {
+      "id": "phone",
+      "name": "US Phone Number",
+      "category": "pii_contact",
+      "regex": "\\b(?:\\+?1[ .-]?)?\\(?\\d{3}\\)?[ .-]?\\d{3}[ .-]?\\d{4}\\b",
+      "severity": "low",
+      "score": 8,
+      "reason": "Contact PII (phone number) present.",
+      "mask": "last4"
+    }
+  ]
+}
