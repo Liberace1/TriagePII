@@ -155,6 +155,13 @@ pip install pytest
 python -m pytest -q          # 14 tests: validators, decode, masking, scoring, e2e
 ```
 
+## AI usage
+
+I designed TriagePII and made every decision; an AI coding assistant wrote the
+implementation from my spec, prompts, and logic, and I reviewed and tested it.
+The full breakdown of what was mine and where the assistant helped is in
+[AI_USAGE.md](AI_USAGE.md).
+
 ## Layout
 
 ```
