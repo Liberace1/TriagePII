@@ -1,8 +1,5 @@
-"""Render a scan into an analyst worklist: CLI (default), JSON, or Markdown.
-
-All three read finding.value, which the scanner already masked (unless
---unmask). No report re-implements masking, so none can leak.
-"""
+"""Render a scan as a worklist: CLI, JSON, or Markdown. All read the already-masked
+finding.value, so no report re-implements masking and none can leak."""
 from __future__ import annotations
 
 import json

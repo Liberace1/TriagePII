@@ -1,19 +1,13 @@
-"""Detector-level masking.
-
-A masked finding must be masked EVERYWHERE (CLI, JSON, MD). The scanner calls
-mask_finding() as each finding is built, so no report layer ever sees a raw
-value unless --unmask is set. This is the safe-by-default guarantee: the report
-must never become a second leak.
-"""
+"""Masking. The scanner calls mask_finding() as each finding is built, so no
+report layer ever sees a raw value unless --unmask is set."""
 from __future__ import annotations
 
 from triagepii.detectors import Finding
 
-BULLET = "•"  # • ; CLI reconfigures stdout to UTF-8. Falls back gracefully.
+BULLET = "•"
 
 
 def _mask_last4(value: str) -> str:
-    """Reveal the last 4 alphanumerics, keep separators, bullet the rest."""
     alnum_positions = [i for i, c in enumerate(value) if c.isalnum()]
     keep = set(alnum_positions[-4:])
     return "".join(
@@ -35,16 +29,13 @@ def _mask_email(value: str) -> str:
 
 
 def _mask_keyid(value: str) -> str:
-    """Reveal an identifying prefix + last 4, bullet the secret middle."""
+    # reveal an identifying prefix (AKIA, ghp_, sk_live_) and the last 4
     underscore = value.find("_")
     if 0 < underscore <= 10:
-        # cover prefixes like ghp_ and sk_live_ (last underscore in the head)
-        head_end = value.rfind("_", 0, 12) + 1
-        prefix = value[:head_end]
+        prefix = value[:value.rfind("_", 0, 12) + 1]
     else:
         prefix = value[:4]
-    last4 = value[-4:]
-    return f"{prefix}{BULLET * 8}{last4}"
+    return f"{prefix}{BULLET * 8}{value[-4:]}"
 
 
 def _mask_prefix(value: str) -> str:
@@ -74,7 +65,6 @@ def mask_value(value: str, strategy: str) -> str:
 
 
 def mask_finding(finding: Finding) -> str:
-    """Return the masked display value for a finding (does not mutate it)."""
     if finding.category == "encrypted":
         return _mask_encrypted(finding.value)
     return mask_value(finding.value, finding.mask_strategy)

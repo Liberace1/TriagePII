@@ -1,10 +1,5 @@
-"""Transparent, weighted exposure scoring.
-
-Score is the sum of each finding's weighted contribution (informational
-findings excluded). A live credential or government-ID/financial hit is a hard
-escalator that floors the file at HIGH, mirroring the KEV escalator used across
-the Triage portfolio.
-"""
+"""Weighted exposure scoring. Live credentials and gov-ID/financial PII are hard
+escalators that floor a file at HIGH."""
 from __future__ import annotations
 
 from dataclasses import dataclass, field
@@ -36,8 +31,7 @@ def band(score: int, has_findings: bool, has_informational: bool) -> str:
         return "MEDIUM"
     if score >= 1:
         return "LOW"
-    # score 0: distinguish "clean" from "only an encrypted-blob flag"
-    if has_informational and not has_findings:
+    if has_informational and not has_findings:  # only an encrypted-blob flag
         return "INFO"
     return "LOW"
 
@@ -60,8 +54,4 @@ _RANK = {"CRITICAL": 4, "HIGH": 3, "MEDIUM": 2, "LOW": 1, "INFO": 0}
 
 
 def rank_worklist(file_scores: list[FileScore]) -> list[FileScore]:
-    return sorted(
-        file_scores,
-        key=lambda fs: (_RANK.get(fs.verdict, 0), fs.score),
-        reverse=True,
-    )
+    return sorted(file_scores, key=lambda fs: (_RANK.get(fs.verdict, 0), fs.score), reverse=True)

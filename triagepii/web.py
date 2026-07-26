@@ -1,16 +1,9 @@
-"""Local web UI for TriagePII.
+"""Local web UI (stdlib only, 127.0.0.1, offline, zero-execution).
 
-Offline-first and zero-execution: binds to 127.0.0.1 only, makes no network
-calls, and only invokes the existing read-only scanner. Uses the Python standard
-library exclusively (no Flask, no added dependencies). Uploaded content is
-scanned in memory and never written to disk.
+Masked by default like the CLI: raw values appear only when the user ticks
+"reveal raw values". Uploads are scanned in memory, never written to disk.
 
-Masked by default, exactly like the CLI: the page contains raw values ONLY when
-the user explicitly ticks "reveal raw values" for that scan.
-
-Run:
     python -m triagepii.web            # http://127.0.0.1:8770
-    python -m triagepii.web --port 9000
 """
 from __future__ import annotations
 

@@ -1,10 +1,7 @@
-"""Safe, zero-execution decode engine.
+"""Zero-execution decode engine: reverses base64/hex/url/gzip/zlib/rot13/xor.
 
-Decodes REVERSIBLE encodings only (base64, hex, URL, gzip/zlib, ROT13,
-single-byte XOR). This is pure data transformation - no eval, no exec, no
-subprocess. It never claims to decrypt real encryption: a high-entropy blob
-that does not decode to printable text is reported as "looks encrypted", not
-broken.
+Pure data transformation, never eval/exec/subprocess. High-entropy blobs that do
+not decode to text are flagged as "looks encrypted", never decrypted.
 """
 from __future__ import annotations
 
@@ -23,10 +20,10 @@ _PRINTABLE = set(range(32, 127)) | {9, 10, 13}
 
 @dataclass
 class DecodedLayer:
-    text: str          # printable decoded content, ready to rescan
-    chain: str         # e.g. "base64" or "base64->gzip"
+    text: str
+    chain: str          # e.g. "base64" or "base64->gzip"
     depth: int
-    brute: bool = False  # recovered via XOR brute force (lower confidence)
+    brute: bool = False  # rot13/xor guess; scanner trusts only named matches from these
 
 
 def _printable_ratio(b: bytes) -> float:
@@ -39,8 +36,6 @@ def _is_printable_text(latin1: str) -> bool:
     b = latin1.encode("latin-1", "ignore")
     return len(b) > 0 and _printable_ratio(b) >= 0.85
 
-
-# ---- individual reversible transforms (str -> str via latin-1 bytes) -------
 
 def _t_base64(value: str) -> str | None:
     s = value.strip()
@@ -85,8 +80,7 @@ def _t_rot13(value: str) -> str | None:
     return out if out != value else None
 
 
-# Trusted transforms: a successful decode is strong evidence, so decoded
-# content is fully rescanned (named + entropy).
+# Trusted transforms: a successful decode is strong evidence, so its output is fully rescanned.
 _TRANSFORMS = [
     ("base64", _t_base64),
     ("hex", _t_hex),
@@ -94,11 +88,10 @@ _TRANSFORMS = [
     ("zlib", _t_zlib),
 ]
 
-_MAX_ATTEMPTS = 400  # backstop against pathological recursion
+_MAX_ATTEMPTS = 400
 
 
 def decode_token(token: str, max_depth: int = 3) -> list[DecodedLayer]:
-    """Recursively peel reversible encodings, returning every printable layer."""
     results: list[DecodedLayer] = []
     seen: set[str] = {token}
     attempts = 0
@@ -119,14 +112,9 @@ def decode_token(token: str, max_depth: int = 3) -> list[DecodedLayer]:
             new_chain = f"{chain}->{name}" if chain else name
             if _is_printable_text(out):
                 results.append(DecodedLayer(text=out, chain=new_chain, depth=depth))
-            # Recurse even on non-printable output to reach e.g. base64->gzip.
-            recurse(out, new_chain, depth + 1)
+            recurse(out, new_chain, depth + 1)  # recurse on non-printable too (base64->gzip)
 
     recurse(token, "", 1)
-
-    # Brute/guess transforms (ROT13, single-byte XOR): these "succeed" on any
-    # input, so they are emitted as low-confidence layers and the scanner only
-    # trusts NAMED matches from them - never entropy - to avoid false positives.
     results.extend(_brute_candidates(token))
     return results
 
@@ -151,7 +139,6 @@ def _xor_candidates(token: str) -> list[DecodedLayer]:
         if _printable_ratio(dec) < 1.0:
             continue
         text = dec.decode("latin-1")
-        # keep only text-like results to avoid garbage matches
         if sum(c.isalnum() or c.isspace() for c in text) / len(text) < 0.9:
             continue
         out.append(DecodedLayer(text=text, chain=f"xor(0x{key:02x})", depth=1, brute=True))
@@ -161,7 +148,6 @@ def _xor_candidates(token: str) -> list[DecodedLayer]:
 
 
 def url_decode(text: str) -> str | None:
-    """Percent-decode a whole line; caller rescans the result."""
     if "%" not in text:
         return None
     decoded = urllib.parse.unquote(text)
@@ -169,16 +155,10 @@ def url_decode(text: str) -> str | None:
 
 
 def looks_encrypted(token: str, entropy_threshold: float = 4.0) -> bool:
-    """True for a high-entropy blob that decodes to binary (not readable text).
-
-    This is the "flag, don't fake-decrypt" path: reversible decoders produced
-    bytes that are mostly non-printable, so it is ciphertext or packed data
-    that needs a key. We never claim to read it.
-    """
+    """High-entropy blob that decodes to mostly-binary bytes: flag as ciphertext, never read it."""
     if shannon_entropy(token) < entropy_threshold:
         return False
-    for _name, fn in (("base64", _t_base64), ("hex", _t_hex)):
-        # Re-run without the printable gate to inspect the raw bytes.
+    for fn in (_t_base64, _t_hex):
         s = token.strip()
         try:
             if fn is _t_base64:
