@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# TriagePII setup - creates a venv, installs deps, runs a demo scan.
+# TriagePII setup - creates a venv, installs deps, launches the web UI.
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -12,9 +12,7 @@ pip install --quiet --upgrade pip
 pip install --quiet -r requirements.txt
 
 echo
-echo "TriagePII ready. Demo scan of the synthetic sample corpus:"
+echo "TriagePII ready. Launching the local web UI at http://127.0.0.1:8770 ..."
+echo "(Ctrl+C to stop. CLI instead:  python -m triagepii scan samples/)"
 echo
-python -m triagepii scan samples/
-echo
-echo "Try:  python -m triagepii scan samples/ --unmask     (reveal raw values)"
-echo "      python -m triagepii scan samples/ --json       (machine-readable)"
+python -m triagepii.web

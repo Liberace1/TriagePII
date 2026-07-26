@@ -1,4 +1,4 @@
-# TriagePII setup - creates a venv, installs deps, runs a demo scan.
+# TriagePII setup - creates a venv, installs deps, launches the web UI.
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
 
@@ -9,9 +9,7 @@ $py = ".\venv\Scripts\python.exe"
 & $py -m pip install --quiet -r requirements.txt
 
 Write-Host ""
-Write-Host "TriagePII ready. Demo scan of the synthetic sample corpus:"
+Write-Host "TriagePII ready. Launching the local web UI at http://127.0.0.1:8770 ..."
+Write-Host "(Ctrl+C to stop. CLI instead:  python -m triagepii scan samples/)"
 Write-Host ""
-& $py -m triagepii scan samples/
-Write-Host ""
-Write-Host "Try:  python -m triagepii scan samples/ --unmask     (reveal raw values)"
-Write-Host "      python -m triagepii scan samples/ --json       (machine-readable)"
+& $py -m triagepii.web

@@ -51,7 +51,7 @@ TriagePII is deliberately honest about cryptography:
 
 ## Run it
 
-**One command** (creates a venv, installs, runs a demo scan):
+**One command** (creates a venv, installs, opens the web UI in your browser):
 
 ```bash
 # Linux / macOS / Kali / Git Bash:
@@ -66,8 +66,24 @@ bash setup.sh
 python -m venv venv
 # activate:  Windows  .\venv\Scripts\Activate.ps1  |  Linux/macOS  source venv/bin/activate
 pip install -r requirements.txt
-python -m triagepii scan samples/
+
+python -m triagepii.web            # web UI at http://127.0.0.1:8770
+python -m triagepii scan samples/  # or the command line
 ```
+
+## Web UI
+
+`python -m triagepii.web` serves a local, drag-and-drop interface at
+**http://127.0.0.1:8770** (localhost only, no network). Drop files or logs onto
+the page, or click **Try the sample corpus**, and you get the same masked,
+exposure-scored worklist as the CLI - colour-coded verdict cards, plain-English
+reasons, and "decoded via base64" badges where a secret was un-hidden.
+
+It is **masked by default in the browser too**: the page only contains raw
+values if you explicitly tick *reveal raw values* for that scan, and doing so
+shows a warning banner. Uploaded content is scanned in memory and never written
+to disk. Same stdlib-only, zero-execution guarantees as the CLI - no Flask, no
+added dependencies.
 
 ## Usage
 
@@ -165,7 +181,7 @@ The full breakdown of what was mine and where the assistant helped is in
 ## Layout
 
 ```
-triagepii/  cli · scanner · detectors · signatures · decode · mask · scorer · report
+triagepii/  cli · web · scanner · detectors · signatures · decode · mask · scorer · report
 data/signatures.json   extensible named patterns
 config.yaml            mask_findings · entropy_threshold · decode_depth
 samples/               synthetic corpus
