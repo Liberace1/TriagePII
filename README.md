@@ -61,13 +61,22 @@ python -m triagepii scan <file-or-dir> [--unmask | --mask] [--json | --md]
 
 | Layer | Catches |
 |-------|---------|
-| Named regex | SSN (range-checked), card (Luhn), email, phone, JWT, private keys, AWS `AKIA…`, GitHub `ghp_…`, Stripe `sk_live_…` |
+| Named regex | ~240 signatures: 190+ provider secret formats, PII (SSN, cards by network, IBAN, national IDs, crypto, IP/MAC), and provider-agnostic generics |
 | Shannon entropy | High-entropy strings no pattern caught (generic secrets) |
 | Decode engine | Any of the above hidden in base64/hex/gzip/URL/XOR/ROT13 |
 | Encrypted flag | High-entropy blobs that decode to binary |
 
+The generic detectors catch secrets from services the tool has never heard of:
+assignment-style `api_key=…` / `secret=…` / `token=…` / `password=…`, bearer and
+authorization headers, credentials in a URL, database connection strings, and
+SSH/PGP/age key material. Named findings never fire inside a hash or UUID, which
+keeps the false-positive rate down.
+
 Patterns live in [`data/signatures.json`](data/signatures.json) and are
-extensible. The exposure score sums weighted, named reasons; live credentials
+extensible (add an object, it is loaded automatically). The provider rules are
+adapted from [gitleaks](https://github.com/gitleaks/gitleaks) (MIT); the core,
+PII, and generic detectors are original. Rebuild with
+[`tools/generate_signatures.py`](tools/generate_signatures.py). The exposure score sums weighted, named reasons; live credentials
 and gov-ID/financial PII hard-escalate to HIGH. Bands: `LOW / MEDIUM / HIGH /
 CRITICAL`, plus `INFO` for encrypted-blob-only files.
 

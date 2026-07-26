@@ -20,8 +20,10 @@ ranked worklist, and `--json` that feeds back into TriageIQ.
 - decode reversible encodings before scanning, and flag (not fake-break) real
   encryption;
 - mask at the detector level so the JSON export cannot leak what the CLI hides;
-- the signature set and their weights, with live credentials and
-  gov-ID/financial PII as hard escalators that floor a file at HIGH;
+- the detection strategy, the categories and weights, and the hard-escalator
+  rule (live credentials and gov-ID/financial PII floor a file at HIGH). I wrote
+  the core, PII, and provider-agnostic generic detectors; the ~190 named provider
+  rules are adapted from gitleaks (MIT) and credited in the signature file;
 - the verdict bands, including a separate INFO band for encrypted-blob-only files;
 - the masking style per data type (reveal the last 4, keep an identifying
   prefix, redact keys);

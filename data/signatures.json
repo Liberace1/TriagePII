@@ -1,6 +1,7 @@
 {
-  "version": 1,
-  "note": "Named PII and secret patterns. Extensible: add an object here and it is picked up automatically.",
+  "version": 2,
+  "note": "Named PII and secret patterns. Extensible: add an object and it is loaded automatically.",
+  "attribution": "Provider secret patterns adapted from gitleaks (MIT License, https://github.com/gitleaks/gitleaks). PII patterns and scoring are original.",
   "signatures": [
     {
       "id": "aws_access_key",
@@ -93,6 +94,2322 @@
       "score": 8,
       "reason": "Contact PII (phone number) present.",
       "mask": "last4"
+    },
+    {
+      "id": "card_visa",
+      "name": "Visa Card",
+      "category": "pii_financial",
+      "regex": "\\b4[0-9]{12}(?:[0-9]{3})?\\b",
+      "severity": "high",
+      "score": 40,
+      "mask": "last4",
+      "reason": "Visa card number exposed.",
+      "validator": "luhn"
+    },
+    {
+      "id": "card_mastercard",
+      "name": "Mastercard",
+      "category": "pii_financial",
+      "regex": "\\b(?:5[1-5][0-9]{14}|2(?:22[1-9]|2[3-9][0-9]|[3-6][0-9]{2}|7[01][0-9]|720)[0-9]{12})\\b",
+      "severity": "high",
+      "score": 40,
+      "mask": "last4",
+      "reason": "Mastercard number exposed.",
+      "validator": "luhn"
+    },
+    {
+      "id": "card_amex",
+      "name": "American Express",
+      "category": "pii_financial",
+      "regex": "\\b3[47][0-9]{13}\\b",
+      "severity": "high",
+      "score": 40,
+      "mask": "last4",
+      "reason": "American Express card number exposed.",
+      "validator": "luhn"
+    },
+    {
+      "id": "card_discover",
+      "name": "Discover Card",
+      "category": "pii_financial",
+      "regex": "\\b6(?:011|5[0-9]{2})[0-9]{12}\\b",
+      "severity": "high",
+      "score": 40,
+      "mask": "last4",
+      "reason": "Discover card number exposed.",
+      "validator": "luhn"
+    },
+    {
+      "id": "card_diners",
+      "name": "Diners Club",
+      "category": "pii_financial",
+      "regex": "\\b3(?:0[0-5]|[68][0-9])[0-9]{11}\\b",
+      "severity": "high",
+      "score": 40,
+      "mask": "last4",
+      "reason": "Diners Club card number exposed.",
+      "validator": "luhn"
+    },
+    {
+      "id": "card_jcb",
+      "name": "JCB Card",
+      "category": "pii_financial",
+      "regex": "\\b(?:2131|1800|35\\d{3})\\d{11}\\b",
+      "severity": "high",
+      "score": 40,
+      "mask": "last4",
+      "reason": "JCB card number exposed.",
+      "validator": "luhn"
+    },
+    {
+      "id": "iban",
+      "name": "IBAN",
+      "category": "pii_financial",
+      "regex": "\\b[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}\\b",
+      "severity": "medium",
+      "score": 35,
+      "mask": "redact",
+      "reason": "International Bank Account Number (IBAN) exposed."
+    },
+    {
+      "id": "aba_routing",
+      "name": "US ABA Routing",
+      "category": "pii_financial",
+      "regex": "\\b(?:0[0-9]|1[0-2]|2[1-9]|3[0-2]|6[1-9]|7[0-2]|80)[0-9]{7}\\b",
+      "severity": "medium",
+      "score": 25,
+      "mask": "last4",
+      "reason": "US bank routing number (ABA) present."
+    },
+    {
+      "id": "swift_bic",
+      "name": "SWIFT/BIC",
+      "category": "pii_financial",
+      "regex": "\\b[A-Z]{4}[A-Z]{2}[A-Z0-9]{2}(?:[A-Z0-9]{3})?\\b",
+      "severity": "low",
+      "score": 15,
+      "mask": "redact",
+      "reason": "SWIFT/BIC bank code present."
+    },
+    {
+      "id": "btc_address",
+      "name": "Bitcoin Address",
+      "category": "pii_financial",
+      "regex": "\\b(?:bc1[ac-hj-np-z02-9]{11,71}|[13][a-km-zA-HJ-NP-Z1-9]{25,34})\\b",
+      "severity": "medium",
+      "score": 20,
+      "mask": "redact",
+      "reason": "Bitcoin wallet address present."
+    },
+    {
+      "id": "eth_address",
+      "name": "Ethereum Address",
+      "category": "pii_financial",
+      "regex": "\\b0x[a-fA-F0-9]{40}\\b",
+      "severity": "medium",
+      "score": 20,
+      "mask": "redact",
+      "reason": "Ethereum wallet address present."
+    },
+    {
+      "id": "us_itin",
+      "name": "US ITIN",
+      "category": "pii_gov_id",
+      "regex": "\\b9\\d{2}-(?:7\\d|8[0-8])-\\d{4}\\b",
+      "severity": "high",
+      "score": 40,
+      "mask": "last4",
+      "reason": "US Individual Taxpayer Identification Number (ITIN) exposed."
+    },
+    {
+      "id": "us_ein",
+      "name": "US EIN",
+      "category": "pii_gov_id",
+      "regex": "\\b\\d{2}-\\d{7}\\b",
+      "severity": "medium",
+      "score": 25,
+      "mask": "last4",
+      "reason": "US Employer Identification Number (EIN) present."
+    },
+    {
+      "id": "us_medicare_mbi",
+      "name": "US Medicare MBI",
+      "category": "pii_gov_id",
+      "regex": "\\b[1-9][A-Za-z][A-Za-z0-9]\\d[A-Za-z][A-Za-z0-9]\\d[A-Za-z]{2}\\d{2}\\b",
+      "severity": "high",
+      "score": 35,
+      "mask": "redact",
+      "reason": "US Medicare Beneficiary Identifier exposed."
+    },
+    {
+      "id": "uk_nino",
+      "name": "UK NINO",
+      "category": "pii_gov_id",
+      "regex": "\\b[ABCEGHJ-PRSTW-Zabceghj-prstw-z][ABCEGHJ-NPRSTW-Zabceghj-nprstw-z]\\d{6}[A-Da-d]\\b",
+      "severity": "high",
+      "score": 35,
+      "mask": "redact",
+      "reason": "UK National Insurance Number exposed."
+    },
+    {
+      "id": "canada_sin",
+      "name": "Canada SIN",
+      "category": "pii_gov_id",
+      "regex": "\\b\\d{3}-\\d{3}-\\d{3}\\b",
+      "severity": "medium",
+      "score": 30,
+      "mask": "last4",
+      "reason": "Canadian Social Insurance Number present."
+    },
+    {
+      "id": "india_aadhaar",
+      "name": "India Aadhaar",
+      "category": "pii_gov_id",
+      "regex": "\\b[2-9]\\d{3}\\s?\\d{4}\\s?\\d{4}\\b",
+      "severity": "high",
+      "score": 35,
+      "mask": "last4",
+      "reason": "India Aadhaar number present."
+    },
+    {
+      "id": "india_pan",
+      "name": "India PAN",
+      "category": "pii_gov_id",
+      "regex": "\\b[A-Z]{5}[0-9]{4}[A-Z]\\b",
+      "severity": "high",
+      "score": 35,
+      "mask": "redact",
+      "reason": "India Permanent Account Number (PAN) exposed."
+    },
+    {
+      "id": "phone_e164",
+      "name": "Phone (E.164)",
+      "category": "pii_contact",
+      "regex": "\\b\\+[1-9]\\d{7,14}\\b",
+      "severity": "low",
+      "score": 8,
+      "mask": "last4",
+      "reason": "Contact PII (international phone number) present."
+    },
+    {
+      "id": "ipv4",
+      "name": "IPv4 Address",
+      "category": "pii_network",
+      "regex": "\\b(?:(?:25[0-5]|2[0-4]\\d|1?\\d?\\d)\\.){3}(?:25[0-5]|2[0-4]\\d|1?\\d?\\d)\\b",
+      "severity": "low",
+      "score": 3,
+      "mask": "redact",
+      "reason": "IPv4 address present."
+    },
+    {
+      "id": "ipv6",
+      "name": "IPv6 Address",
+      "category": "pii_network",
+      "regex": "\\b(?:[0-9A-Fa-f]{1,4}:){7}[0-9A-Fa-f]{1,4}\\b",
+      "severity": "low",
+      "score": 3,
+      "mask": "redact",
+      "reason": "IPv6 address present."
+    },
+    {
+      "id": "mac_address",
+      "name": "MAC Address",
+      "category": "pii_network",
+      "regex": "\\b(?:[0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2}\\b",
+      "severity": "low",
+      "score": 3,
+      "mask": "redact",
+      "reason": "Hardware MAC address present."
+    },
+    {
+      "id": "generic_api_key",
+      "name": "Generic API Key",
+      "category": "secret_generic",
+      "regex": "(?i)\\b(?:api[_-]?key|apikey|api[_-]?secret|x-api-key)\\b[\"'\\s]{0,3}[:=][\"'\\s]{0,3}[A-Za-z0-9._\\-]{16,}",
+      "severity": "medium",
+      "score": 20,
+      "mask": "redact",
+      "reason": "Generic API key assignment."
+    },
+    {
+      "id": "generic_secret",
+      "name": "Generic Secret",
+      "category": "secret_generic",
+      "regex": "(?i)\\b(?:client[_-]?secret|app[_-]?secret|[a-z0-9]*secret)\\b[\"'\\s]{0,3}[:=][\"'\\s]{0,3}[A-Za-z0-9._\\-]{12,}",
+      "severity": "medium",
+      "score": 18,
+      "mask": "redact",
+      "reason": "Generic secret assignment."
+    },
+    {
+      "id": "generic_access_token",
+      "name": "Generic Access Token",
+      "category": "secret_token",
+      "regex": "(?i)\\b(?:access[_-]?token|auth[_-]?token|refresh[_-]?token|id[_-]?token|session[_-]?token|[a-z0-9]*token)\\b[\"'\\s]{0,3}[:=][\"'\\s]{0,3}[A-Za-z0-9._\\-]{16,}",
+      "severity": "medium",
+      "score": 18,
+      "mask": "redact",
+      "reason": "Generic token assignment."
+    },
+    {
+      "id": "generic_password",
+      "name": "Password Assignment",
+      "category": "secret_generic",
+      "regex": "(?i)\\b(?:password|passwd|pwd|passphrase)\\b[\"'\\s]{0,3}[:=][\"'\\s]{0,3}[^\\s\"']{6,}",
+      "severity": "medium",
+      "score": 15,
+      "mask": "redact",
+      "reason": "Password/passphrase assignment present."
+    },
+    {
+      "id": "generic_credential",
+      "name": "Credential Assignment",
+      "category": "secret_generic",
+      "regex": "(?i)\\b(?:credential|cred)\\b[\"'\\s]{0,3}[:=][\"'\\s]{0,3}[^\\s\"']{8,}",
+      "severity": "medium",
+      "score": 15,
+      "mask": "redact",
+      "reason": "Generic credential assignment present."
+    },
+    {
+      "id": "bearer_token",
+      "name": "Bearer Token",
+      "category": "secret_token",
+      "regex": "(?i)\\bbearer\\s+[A-Za-z0-9._\\-]{16,}",
+      "severity": "medium",
+      "score": 20,
+      "mask": "prefix",
+      "reason": "HTTP bearer token present."
+    },
+    {
+      "id": "authorization_header",
+      "name": "Authorization Header",
+      "category": "secret_token",
+      "regex": "(?i)\\bauthorization\\b[\"'\\s]{0,3}[:=][\"'\\s]{0,3}(?:bearer|token|basic)\\s+[A-Za-z0-9._\\-+/=]{8,}",
+      "severity": "medium",
+      "score": 22,
+      "mask": "redact",
+      "reason": "Authorization header carrying a credential."
+    },
+    {
+      "id": "basic_auth_url",
+      "name": "Credentials in URL",
+      "category": "secret_live",
+      "regex": "(?i)\\b[a-z][a-z0-9+.\\-]{1,20}://[A-Za-z0-9._%\\-]{1,64}:[^@\\s/]{3,64}@",
+      "severity": "high",
+      "score": 30,
+      "mask": "redact",
+      "reason": "Credentials embedded in a URL (user:pass@host)."
+    },
+    {
+      "id": "db_connection_uri",
+      "name": "DB Connection URI",
+      "category": "secret_generic",
+      "regex": "(?i)\\b(?:mongodb(?:\\+srv)?|postgres(?:ql)?|mysql|mariadb|redis|amqps?|jdbc:[a-z0-9]+)://[^\\s\"'<>]{4,}",
+      "severity": "medium",
+      "score": 22,
+      "mask": "redact",
+      "reason": "Database connection URI present."
+    },
+    {
+      "id": "generic_base64_secret",
+      "name": "Base64 Secret Assignment",
+      "category": "secret_generic",
+      "regex": "(?i)\\b(?:secret|token|key|password|api[_-]?key|auth)\\b[\"'\\s]{0,3}[:=][\"'\\s]{0,3}[A-Za-z0-9+/]{24,}={0,2}",
+      "severity": "medium",
+      "score": 18,
+      "mask": "redact",
+      "reason": "Long base64-like secret in an assignment."
+    },
+    {
+      "id": "api_key_in_query",
+      "name": "Secret in URL Query",
+      "category": "secret_generic",
+      "regex": "(?i)[?&](?:api[_-]?key|access[_-]?token|auth[_-]?token|token|key|secret|password)=[A-Za-z0-9._\\-]{12,}",
+      "severity": "medium",
+      "score": 20,
+      "mask": "redact",
+      "reason": "Secret passed in a URL query parameter."
+    },
+    {
+      "id": "ssh_key_material",
+      "name": "SSH Key Material",
+      "category": "secret_live",
+      "regex": "\\bssh-(?:rsa|ed25519|dss)\\s+AAAA[0-9A-Za-z+/]{40,}",
+      "severity": "high",
+      "score": 30,
+      "mask": "redact",
+      "reason": "SSH public/authorized key material present."
+    },
+    {
+      "id": "age_secret_key",
+      "name": "age Secret Key",
+      "category": "secret_live",
+      "regex": "\\bAGE-SECRET-KEY-1[0-9A-Za-z]{50,}",
+      "severity": "high",
+      "score": 40,
+      "mask": "redact",
+      "reason": "age encryption secret key present."
+    },
+    {
+      "id": "bcrypt_hash",
+      "name": "bcrypt Hash",
+      "category": "secret_generic",
+      "regex": "\\$2[aby]\\$\\d{2}\\$[./A-Za-z0-9]{53}",
+      "severity": "medium",
+      "score": 20,
+      "mask": "redact",
+      "reason": "bcrypt password hash present."
+    },
+    {
+      "id": "pgp_private_block",
+      "name": "PGP Private Key Block",
+      "category": "secret_live",
+      "regex": "-----BEGIN PGP PRIVATE KEY BLOCK-----",
+      "severity": "high",
+      "score": 45,
+      "mask": "redact",
+      "reason": "PGP private key block present."
+    },
+    {
+      "id": "1password_secret_key",
+      "name": "1Password Secret Key",
+      "category": "secret_live",
+      "regex": "\\bA3-[A-Z0-9]{6}-(?:(?:[A-Z0-9]{11})|(?:[A-Z0-9]{6}-[A-Z0-9]{5}))-[A-Z0-9]{5}-[A-Z0-9]{5}-[A-Z0-9]{5}\\b",
+      "severity": "high",
+      "score": 40,
+      "reason": "Uncovered a possible 1Password secret key, potentially compromising access to secrets in vaults.",
+      "mask": "redact"
+    },
+    {
+      "id": "1password_service_account_token",
+      "name": "1Password Service Account Token",
+      "category": "secret_live",
+      "regex": "ops_eyJ[a-zA-Z0-9+/]{250,}={0,3}",
+      "severity": "high",
+      "score": 40,
+      "reason": "Uncovered a possible 1Password service account token, potentially compromising access to secrets in vaults.",
+      "mask": "redact"
+    },
+    {
+      "id": "adafruit_api_key",
+      "name": "Adafruit Api Key",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:adafruit)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9_-]{32})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Identified a potential Adafruit API Key, which could lead to unauthorized access to Adafruit services and sensitive data exposure.",
+      "mask": "redact"
+    },
+    {
+      "id": "adobe_client_id",
+      "name": "Adobe Client Id",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:adobe)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-f0-9]{32})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Detected a pattern that resembles an Adobe OAuth Web Client ID, posing a risk of compromised Adobe integrations and data breaches.",
+      "mask": "redact"
+    },
+    {
+      "id": "age_secret_key",
+      "name": "Age Secret Key",
+      "category": "secret_live",
+      "regex": "AGE-SECRET-KEY-1[QPZRY9X8GF2TVDW0S3JN54KHCE6MUA7L]{58}",
+      "severity": "high",
+      "score": 40,
+      "reason": "Discovered a potential Age encryption tool secret key, risking data decryption and unauthorized access to sensitive information.",
+      "mask": "redact"
+    },
+    {
+      "id": "airtable_api_key",
+      "name": "Airtable Api Key",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:airtable)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{17})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Uncovered a possible Airtable API Key, potentially compromising database access and leading to data leakage or alteration.",
+      "mask": "redact"
+    },
+    {
+      "id": "algolia_api_key",
+      "name": "Algolia Api Key",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:algolia)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{32})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Identified an Algolia API Key, which could result in unauthorized search operations and data exposure on Algolia-managed platforms.",
+      "mask": "redact"
+    },
+    {
+      "id": "alibaba_secret_key",
+      "name": "Alibaba Secret Key",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:alibaba)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{30})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Discovered a potential Alibaba Cloud Secret Key, potentially allowing unauthorized operations and data access within Alibaba Cloud.",
+      "mask": "redact"
+    },
+    {
+      "id": "anthropic_admin_api_key",
+      "name": "Anthropic Admin Api Key",
+      "category": "secret_live",
+      "regex": "\\b(sk-ant-admin01-[a-zA-Z0-9_\\-]{93}AA)(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Detected an Anthropic Admin API Key, risking unauthorized access to administrative functions and sensitive AI model configurations.",
+      "mask": "redact"
+    },
+    {
+      "id": "anthropic_api_key",
+      "name": "Anthropic Api Key",
+      "category": "secret_live",
+      "regex": "\\b(sk-ant-api03-[a-zA-Z0-9_\\-]{93}AA)(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Identified an Anthropic API Key, which may compromise AI assistant integrations and expose sensitive data to unauthorized access.",
+      "mask": "redact"
+    },
+    {
+      "id": "artifactory_api_key",
+      "name": "Artifactory Api Key",
+      "category": "secret_live",
+      "regex": "\\bAKCp[A-Za-z0-9]{69}\\b",
+      "severity": "high",
+      "score": 40,
+      "reason": "Detected an Artifactory api key, posing a risk unauthorized access to the central repository.",
+      "mask": "redact"
+    },
+    {
+      "id": "artifactory_reference_token",
+      "name": "Artifactory Reference Token",
+      "category": "secret_live",
+      "regex": "\\bcmVmd[A-Za-z0-9]{59}\\b",
+      "severity": "high",
+      "score": 40,
+      "reason": "Detected an Artifactory reference token, posing a risk of impersonation and unauthorized access to the central repository.",
+      "mask": "redact"
+    },
+    {
+      "id": "asana_client_id",
+      "name": "Asana Client Id",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:asana)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([0-9]{16})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Discovered a potential Asana Client ID, risking unauthorized access to Asana projects and sensitive task information.",
+      "mask": "redact"
+    },
+    {
+      "id": "asana_client_secret",
+      "name": "Asana Client Secret",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:asana)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{32})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Identified an Asana Client Secret, which could lead to compromised project management integrity and unauthorized access.",
+      "mask": "redact"
+    },
+    {
+      "id": "atlassian_api_token",
+      "name": "Atlassian Api Token",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:(?-i:ATLASSIAN|[Aa]tlassian)|(?-i:CONFLUENCE|[Cc]onfluence)|(?-i:JIRA|[Jj]ira))(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{20}[a-f0-9]{4})(?:[\\x60'\"\\s;]|\\\\[nr]|$)|\\b(ATATT3[A-Za-z0-9_\\-=]{186})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Detected an Atlassian API token, posing a threat to project management and collaboration tool security and data confidentiality.",
+      "mask": "redact"
+    },
+    {
+      "id": "aws_access_token",
+      "name": "Aws Access Token",
+      "category": "secret_live",
+      "regex": "\\b((?:A3T[A-Z0-9]|AKIA|ASIA|ABIA|ACCA)[A-Z2-7]{16})\\b",
+      "severity": "high",
+      "score": 40,
+      "reason": "Identified a pattern that may indicate AWS credentials, risking unauthorized cloud resource access and data breaches on AWS platforms.",
+      "mask": "redact"
+    },
+    {
+      "id": "aws_amazon_bedrock_api_key_long_lived",
+      "name": "Aws Amazon Bedrock Api Key Long Lived",
+      "category": "secret_live",
+      "regex": "\\b(ABSK[A-Za-z0-9+/]{109,269}={0,2})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Identified a pattern that may indicate long-lived Amazon Bedrock API keys, risking unauthorized Amazon Bedrock usage",
+      "mask": "redact"
+    },
+    {
+      "id": "aws_amazon_bedrock_api_key_short_lived",
+      "name": "Aws Amazon Bedrock Api Key Short Lived",
+      "category": "secret_live",
+      "regex": "bedrock-api-key-YmVkcm9jay5hbWF6b25hd3MuY29t",
+      "severity": "high",
+      "score": 40,
+      "reason": "Identified a pattern that may indicate short-lived Amazon Bedrock API keys, risking unauthorized Amazon Bedrock usage",
+      "mask": "redact"
+    },
+    {
+      "id": "azure_ad_client_secret",
+      "name": "Azure Ad Client Secret",
+      "category": "secret_live",
+      "regex": "(?:^|[\\\\'\"\\x60\\s>=:(,)])([a-zA-Z0-9_~.]{3}\\dQ~[a-zA-Z0-9_~.-]{31,34})(?:$|[\\\\'\"\\x60\\s<),])",
+      "severity": "high",
+      "score": 40,
+      "reason": "Azure AD Client Secret",
+      "mask": "redact"
+    },
+    {
+      "id": "beamer_api_token",
+      "name": "Beamer Api Token",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:beamer)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}(b_[a-z0-9=_\\-]{44})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Detected a Beamer API token, potentially compromising content management and exposing sensitive notifications and updates.",
+      "mask": "redact"
+    },
+    {
+      "id": "bitbucket_client_id",
+      "name": "Bitbucket Client Id",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:bitbucket)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{32})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Discovered a potential Bitbucket Client ID, risking unauthorized repository access and potential codebase exposure.",
+      "mask": "redact"
+    },
+    {
+      "id": "bitbucket_client_secret",
+      "name": "Bitbucket Client Secret",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:bitbucket)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9=_\\-]{64})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Discovered a potential Bitbucket Client Secret, posing a risk of compromised code repositories and unauthorized access.",
+      "mask": "redact"
+    },
+    {
+      "id": "bittrex_access_key",
+      "name": "Bittrex Access Key",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:bittrex)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{32})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Identified a Bittrex Access Key, which could lead to unauthorized access to cryptocurrency trading accounts and financial loss.",
+      "mask": "redact"
+    },
+    {
+      "id": "bittrex_secret_key",
+      "name": "Bittrex Secret Key",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:bittrex)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{32})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Detected a Bittrex Secret Key, potentially compromising cryptocurrency transactions and financial security.",
+      "mask": "redact"
+    },
+    {
+      "id": "cisco_meraki_api_key",
+      "name": "Cisco Meraki Api Key",
+      "category": "secret_live",
+      "regex": "[\\w.-]{0,50}?(?i:[\\w.-]{0,50}?(?:(?-i:[Mm]eraki|MERAKI))(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3})(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([0-9a-f]{40})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Cisco Meraki is a cloud-managed IT solution that provides networking, security, and device management through an easy-to-use interface.",
+      "mask": "redact"
+    },
+    {
+      "id": "clickhouse_cloud_api_secret_key",
+      "name": "Clickhouse Cloud Api Secret Key",
+      "category": "secret_live",
+      "regex": "\\b(4b1d[A-Za-z0-9]{38})\\b",
+      "severity": "high",
+      "score": 40,
+      "reason": "Identified a pattern that may indicate clickhouse cloud API secret key, risking unauthorized clickhouse cloud api access and data breaches on ClickHouse Clou...",
+      "mask": "redact"
+    },
+    {
+      "id": "clojars_api_token",
+      "name": "Clojars Api Token",
+      "category": "secret_live",
+      "regex": "(?i)CLOJARS_[a-z0-9]{60}",
+      "severity": "high",
+      "score": 40,
+      "reason": "Uncovered a possible Clojars API token, risking unauthorized access to Clojure libraries and potential code manipulation.",
+      "mask": "redact"
+    },
+    {
+      "id": "cloudflare_api_key",
+      "name": "Cloudflare Api Key",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:cloudflare)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9_-]{40})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Detected a Cloudflare API Key, potentially compromising cloud application deployments and operational security.",
+      "mask": "redact"
+    },
+    {
+      "id": "cloudflare_global_api_key",
+      "name": "Cloudflare Global Api Key",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:cloudflare)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-f0-9]{37})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Detected a Cloudflare Global API Key, potentially compromising cloud application deployments and operational security.",
+      "mask": "redact"
+    },
+    {
+      "id": "cloudflare_origin_ca_key",
+      "name": "Cloudflare Origin Ca Key",
+      "category": "secret_live",
+      "regex": "\\b(v1\\.0-[a-f0-9]{24}-[a-f0-9]{146})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Detected a Cloudflare Origin CA Key, potentially compromising cloud application deployments and operational security.",
+      "mask": "redact"
+    },
+    {
+      "id": "codecov_access_token",
+      "name": "Codecov Access Token",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:codecov)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{32})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Found a pattern resembling a Codecov Access Token, posing a risk of unauthorized access to code coverage reports and sensitive data.",
+      "mask": "redact"
+    },
+    {
+      "id": "cohere_api_token",
+      "name": "Cohere Api Token",
+      "category": "secret_live",
+      "regex": "[\\w.-]{0,50}?(?i:[\\w.-]{0,50}?(?:cohere|CO_API_KEY)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3})(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-zA-Z0-9]{40})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Identified a Cohere Token, posing a risk of unauthorized access to AI services and data manipulation.",
+      "mask": "redact"
+    },
+    {
+      "id": "coinbase_access_token",
+      "name": "Coinbase Access Token",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:coinbase)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9_-]{64})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Detected a Coinbase Access Token, posing a risk of unauthorized access to cryptocurrency accounts and financial transactions.",
+      "mask": "redact"
+    },
+    {
+      "id": "confluent_access_token",
+      "name": "Confluent Access Token",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:confluent)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{16})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Identified a Confluent Access Token, which could compromise access to streaming data platforms and sensitive data flow.",
+      "mask": "redact"
+    },
+    {
+      "id": "confluent_secret_key",
+      "name": "Confluent Secret Key",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:confluent)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{64})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Found a Confluent Secret Key, potentially risking unauthorized operations and data access within Confluent services.",
+      "mask": "redact"
+    },
+    {
+      "id": "contentful_delivery_api_token",
+      "name": "Contentful Delivery Api Token",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:contentful)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9=_\\-]{43})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Discovered a Contentful delivery API token, posing a risk to content management systems and data integrity.",
+      "mask": "redact"
+    },
+    {
+      "id": "databricks_api_token",
+      "name": "Databricks Api Token",
+      "category": "secret_live",
+      "regex": "\\b(dapi[a-f0-9]{32}(?:-\\d)?)(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Uncovered a Databricks API token, which may compromise big data analytics platforms and sensitive data processing.",
+      "mask": "redact"
+    },
+    {
+      "id": "datadog_access_token",
+      "name": "Datadog Access Token",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:datadog)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{40})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Detected a Datadog Access Token, potentially risking monitoring and analytics data exposure and manipulation.",
+      "mask": "redact"
+    },
+    {
+      "id": "defined_networking_api_token",
+      "name": "Defined Networking Api Token",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:dnkey)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}(dnkey-[a-z0-9=_\\-]{26}-[a-z0-9=_\\-]{52})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Identified a Defined Networking API token, which could lead to unauthorized network operations and data breaches.",
+      "mask": "redact"
+    },
+    {
+      "id": "digitalocean_access_token",
+      "name": "Digitalocean Access Token",
+      "category": "secret_live",
+      "regex": "\\b(doo_v1_[a-f0-9]{64})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Found a DigitalOcean OAuth Access Token, risking unauthorized cloud resource access and data compromise.",
+      "mask": "redact"
+    },
+    {
+      "id": "digitalocean_pat",
+      "name": "Digitalocean Pat",
+      "category": "secret_live",
+      "regex": "\\b(dop_v1_[a-f0-9]{64})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Discovered a DigitalOcean Personal Access Token, posing a threat to cloud infrastructure security and data privacy.",
+      "mask": "redact"
+    },
+    {
+      "id": "digitalocean_refresh_token",
+      "name": "Digitalocean Refresh Token",
+      "category": "secret_live",
+      "regex": "(?i)\\b(dor_v1_[a-f0-9]{64})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Uncovered a DigitalOcean OAuth Refresh Token, which could allow prolonged unauthorized access and resource manipulation.",
+      "mask": "redact"
+    },
+    {
+      "id": "discord_api_token",
+      "name": "Discord Api Token",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:discord)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-f0-9]{64})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Detected a Discord API key, potentially compromising communication channels and user data privacy on Discord.",
+      "mask": "redact"
+    },
+    {
+      "id": "discord_client_id",
+      "name": "Discord Client Id",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:discord)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([0-9]{18})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Identified a Discord client ID, which may lead to unauthorized integrations and data exposure in Discord applications.",
+      "mask": "redact"
+    },
+    {
+      "id": "discord_client_secret",
+      "name": "Discord Client Secret",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:discord)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9=_\\-]{32})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Discovered a potential Discord client secret, risking compromised Discord bot integrations and data leaks.",
+      "mask": "redact"
+    },
+    {
+      "id": "droneci_access_token",
+      "name": "Droneci Access Token",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:droneci)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{32})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Detected a Droneci Access Token, potentially compromising continuous integration and deployment workflows.",
+      "mask": "redact"
+    },
+    {
+      "id": "dropbox_api_token",
+      "name": "Dropbox Api Token",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:dropbox)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{15})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Identified a Dropbox API secret, which could lead to unauthorized file access and data breaches in Dropbox storage.",
+      "mask": "redact"
+    },
+    {
+      "id": "dropbox_long_lived_api_token",
+      "name": "Dropbox Long Lived Api Token",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:dropbox)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{11}(AAAAAAAAAA)[a-z0-9\\-_=]{43})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Found a Dropbox long-lived API token, risking prolonged unauthorized access to cloud storage and sensitive data.",
+      "mask": "redact"
+    },
+    {
+      "id": "dropbox_short_lived_api_token",
+      "name": "Dropbox Short Lived Api Token",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:dropbox)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}(sl\\.[a-z0-9\\-=_]{135})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Discovered a Dropbox short-lived API token, posing a risk of temporary but potentially harmful data access and manipulation.",
+      "mask": "redact"
+    },
+    {
+      "id": "etsy_access_token",
+      "name": "Etsy Access Token",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:(?-i:ETSY|[Ee]tsy))(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{24})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Found an Etsy Access Token, potentially compromising Etsy shop management and customer data.",
+      "mask": "redact"
+    },
+    {
+      "id": "facebook_access_token",
+      "name": "Facebook Access Token",
+      "category": "secret_live",
+      "regex": "(?i)\\b(\\d{15,16}(\\||%)[0-9a-z\\-_]{27,40})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Discovered a Facebook Access Token, posing a risk of unauthorized access to Facebook accounts and personal data exposure.",
+      "mask": "redact"
+    },
+    {
+      "id": "facebook_secret",
+      "name": "Facebook Secret",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:facebook)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-f0-9]{32})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Discovered a Facebook Application secret, posing a risk of unauthorized access to Facebook accounts and personal data exposure.",
+      "mask": "redact"
+    },
+    {
+      "id": "fastly_api_token",
+      "name": "Fastly Api Token",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:fastly)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9=_\\-]{32})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Uncovered a Fastly API key, which may compromise CDN and edge cloud services, leading to content delivery and security issues.",
+      "mask": "redact"
+    },
+    {
+      "id": "finicity_api_token",
+      "name": "Finicity Api Token",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:finicity)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-f0-9]{32})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Detected a Finicity API token, potentially risking financial data access and unauthorized financial operations.",
+      "mask": "redact"
+    },
+    {
+      "id": "finicity_client_secret",
+      "name": "Finicity Client Secret",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:finicity)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{20})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Identified a Finicity Client Secret, which could lead to compromised financial service integrations and data breaches.",
+      "mask": "redact"
+    },
+    {
+      "id": "finnhub_access_token",
+      "name": "Finnhub Access Token",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:finnhub)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{20})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Found a Finnhub Access Token, risking unauthorized access to financial market data and analytics.",
+      "mask": "redact"
+    },
+    {
+      "id": "flickr_access_token",
+      "name": "Flickr Access Token",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:flickr)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{32})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Discovered a Flickr Access Token, posing a risk of unauthorized photo management and potential data leakage.",
+      "mask": "redact"
+    },
+    {
+      "id": "flyio_access_token",
+      "name": "Flyio Access Token",
+      "category": "secret_live",
+      "regex": "\\b((?:fo1_[\\w-]{43}|fm1[ar]_[a-zA-Z0-9+\\/]{100,}={0,3}|fm2_[a-zA-Z0-9+\\/]{100,}={0,3}))(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Uncovered a Fly.io API key",
+      "mask": "redact"
+    },
+    {
+      "id": "freemius_secret_key",
+      "name": "Freemius Secret Key",
+      "category": "secret_live",
+      "regex": "(?i)[\"']secret_key[\"']\\s*=>\\s*[\"'](sk_[\\S]{29})[\"']",
+      "severity": "high",
+      "score": 40,
+      "reason": "Detected a Freemius secret key, potentially exposing sensitive information.",
+      "mask": "redact"
+    },
+    {
+      "id": "freshbooks_access_token",
+      "name": "Freshbooks Access Token",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:freshbooks)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{64})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Discovered a Freshbooks Access Token, posing a risk to accounting software access and sensitive financial data exposure.",
+      "mask": "redact"
+    },
+    {
+      "id": "gcp_api_key",
+      "name": "Gcp Api Key",
+      "category": "secret_live",
+      "regex": "\\b(AIza[\\w-]{35})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Uncovered a GCP API key, which could lead to unauthorized access to Google Cloud services and data breaches.",
+      "mask": "redact"
+    },
+    {
+      "id": "generic_api_key",
+      "name": "Generic Api Key",
+      "category": "secret_generic",
+      "regex": "(?i)[\\w.-]{0,50}?(?:access|auth|(?-i:[Aa]pi|API)|credential|creds|key|passw(?:or)?d|secret|token)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([\\w.=-]{10,150}|[a-z0-9][a-z0-9+/]{11,}={0,3})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "medium",
+      "score": 15,
+      "reason": "Detected a Generic API Key, potentially exposing access to various services and sensitive operations.",
+      "mask": "redact"
+    },
+    {
+      "id": "github_app_token",
+      "name": "Github App Token",
+      "category": "secret_live",
+      "regex": "(?:ghu|ghs)_[0-9a-zA-Z]{36}",
+      "severity": "high",
+      "score": 40,
+      "reason": "Identified a GitHub App Token, which may compromise GitHub application integrations and source code security.",
+      "mask": "redact"
+    },
+    {
+      "id": "github_fine_grained_pat",
+      "name": "Github Fine Grained Pat",
+      "category": "secret_live",
+      "regex": "github_pat_\\w{82}",
+      "severity": "high",
+      "score": 40,
+      "reason": "Found a GitHub Fine-Grained Personal Access Token, risking unauthorized repository access and code manipulation.",
+      "mask": "redact"
+    },
+    {
+      "id": "github_oauth",
+      "name": "Github Oauth",
+      "category": "secret_live",
+      "regex": "gho_[0-9a-zA-Z]{36}",
+      "severity": "high",
+      "score": 40,
+      "reason": "Discovered a GitHub OAuth Access Token, posing a risk of compromised GitHub account integrations and data leaks.",
+      "mask": "redact"
+    },
+    {
+      "id": "github_pat",
+      "name": "Github Pat",
+      "category": "secret_live",
+      "regex": "ghp_[0-9a-zA-Z]{36}",
+      "severity": "high",
+      "score": 40,
+      "reason": "Uncovered a GitHub Personal Access Token, potentially leading to unauthorized repository access and sensitive content exposure.",
+      "mask": "redact"
+    },
+    {
+      "id": "github_refresh_token",
+      "name": "Github Refresh Token",
+      "category": "secret_live",
+      "regex": "ghr_[0-9a-zA-Z]{36}",
+      "severity": "high",
+      "score": 40,
+      "reason": "Detected a GitHub Refresh Token, which could allow prolonged unauthorized access to GitHub services.",
+      "mask": "redact"
+    },
+    {
+      "id": "gitlab_cicd_job_token",
+      "name": "Gitlab Cicd Job Token",
+      "category": "secret_live",
+      "regex": "glcbt-[0-9a-zA-Z]{1,5}_[0-9a-zA-Z_-]{20}",
+      "severity": "high",
+      "score": 40,
+      "reason": "Identified a GitLab CI/CD Job Token, potential access to projects and some APIs on behalf of a user while the CI job is running.",
+      "mask": "redact"
+    },
+    {
+      "id": "gitlab_deploy_token",
+      "name": "Gitlab Deploy Token",
+      "category": "secret_live",
+      "regex": "gldt-[0-9a-zA-Z_\\-]{20}",
+      "severity": "high",
+      "score": 40,
+      "reason": "Identified a GitLab Deploy Token, risking access to repositories, packages and containers with write access.",
+      "mask": "redact"
+    },
+    {
+      "id": "gitlab_feature_flag_client_token",
+      "name": "Gitlab Feature Flag Client Token",
+      "category": "secret_live",
+      "regex": "glffct-[0-9a-zA-Z_\\-]{20}",
+      "severity": "high",
+      "score": 40,
+      "reason": "Identified a GitLab feature flag client token, risks exposing user lists and features flags used by an application.",
+      "mask": "redact"
+    },
+    {
+      "id": "gitlab_feed_token",
+      "name": "Gitlab Feed Token",
+      "category": "secret_live",
+      "regex": "glft-[0-9a-zA-Z_\\-]{20}",
+      "severity": "high",
+      "score": 40,
+      "reason": "Identified a GitLab feed token, risking exposure of user data.",
+      "mask": "redact"
+    },
+    {
+      "id": "gitlab_incoming_mail_token",
+      "name": "Gitlab Incoming Mail Token",
+      "category": "secret_live",
+      "regex": "glimt-[0-9a-zA-Z_\\-]{25}",
+      "severity": "high",
+      "score": 40,
+      "reason": "Identified a GitLab incoming mail token, risking manipulation of data sent by mail.",
+      "mask": "redact"
+    },
+    {
+      "id": "gitlab_kubernetes_agent_token",
+      "name": "Gitlab Kubernetes Agent Token",
+      "category": "secret_live",
+      "regex": "glagent-[0-9a-zA-Z_\\-]{50}",
+      "severity": "high",
+      "score": 40,
+      "reason": "Identified a GitLab Kubernetes Agent token, risking access to repos and registry of projects connected via agent.",
+      "mask": "redact"
+    },
+    {
+      "id": "gitlab_oauth_app_secret",
+      "name": "Gitlab Oauth App Secret",
+      "category": "secret_live",
+      "regex": "gloas-[0-9a-zA-Z_\\-]{64}",
+      "severity": "high",
+      "score": 40,
+      "reason": "Identified a GitLab OIDC Application Secret, risking access to apps using GitLab as authentication provider.",
+      "mask": "redact"
+    },
+    {
+      "id": "gitlab_pat",
+      "name": "Gitlab Pat",
+      "category": "secret_live",
+      "regex": "glpat-[\\w-]{20}",
+      "severity": "high",
+      "score": 40,
+      "reason": "Identified a GitLab Personal Access Token, risking unauthorized access to GitLab repositories and codebase exposure.",
+      "mask": "redact"
+    },
+    {
+      "id": "gitlab_pat_routable",
+      "name": "Gitlab Pat Routable",
+      "category": "secret_live",
+      "regex": "\\bglpat-[0-9a-zA-Z_-]{27,300}\\.[0-9a-z]{2}[0-9a-z]{7}\\b",
+      "severity": "high",
+      "score": 40,
+      "reason": "Identified a GitLab Personal Access Token (routable), risking unauthorized access to GitLab repositories and codebase exposure.",
+      "mask": "redact"
+    },
+    {
+      "id": "gitlab_ptt",
+      "name": "Gitlab Ptt",
+      "category": "secret_live",
+      "regex": "glptt-[0-9a-f]{40}",
+      "severity": "high",
+      "score": 40,
+      "reason": "Found a GitLab Pipeline Trigger Token, potentially compromising continuous integration workflows and project security.",
+      "mask": "redact"
+    },
+    {
+      "id": "gitlab_rrt",
+      "name": "Gitlab Rrt",
+      "category": "secret_live",
+      "regex": "GR1348941[\\w-]{20}",
+      "severity": "high",
+      "score": 40,
+      "reason": "Discovered a GitLab Runner Registration Token, posing a risk to CI/CD pipeline integrity and unauthorized access.",
+      "mask": "redact"
+    },
+    {
+      "id": "gitlab_runner_authentication_token",
+      "name": "Gitlab Runner Authentication Token",
+      "category": "secret_live",
+      "regex": "glrt-[0-9a-zA-Z_\\-]{20}",
+      "severity": "high",
+      "score": 40,
+      "reason": "Discovered a GitLab Runner Authentication Token, posing a risk to CI/CD pipeline integrity and unauthorized access.",
+      "mask": "redact"
+    },
+    {
+      "id": "gitlab_runner_authentication_token_routable",
+      "name": "Gitlab Runner Authentication Token Routable",
+      "category": "secret_live",
+      "regex": "\\bglrt-t\\d_[0-9a-zA-Z_\\-]{27,300}\\.[0-9a-z]{2}[0-9a-z]{7}\\b",
+      "severity": "high",
+      "score": 40,
+      "reason": "Discovered a GitLab Runner Authentication Token (Routable), posing a risk to CI/CD pipeline integrity and unauthorized access.",
+      "mask": "redact"
+    },
+    {
+      "id": "gitlab_scim_token",
+      "name": "Gitlab Scim Token",
+      "category": "secret_live",
+      "regex": "glsoat-[0-9a-zA-Z_\\-]{20}",
+      "severity": "high",
+      "score": 40,
+      "reason": "Discovered a GitLab SCIM Token, posing a risk to unauthorized access for a organization or instance.",
+      "mask": "redact"
+    },
+    {
+      "id": "gitlab_session_cookie",
+      "name": "Gitlab Session Cookie",
+      "category": "secret_live",
+      "regex": "_gitlab_session=[0-9a-z]{32}",
+      "severity": "high",
+      "score": 40,
+      "reason": "Discovered a GitLab Session Cookie, posing a risk to unauthorized access to a user account.",
+      "mask": "redact"
+    },
+    {
+      "id": "gitter_access_token",
+      "name": "Gitter Access Token",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:gitter)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9_-]{40})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Uncovered a Gitter Access Token, which may lead to unauthorized access to chat and communication services.",
+      "mask": "redact"
+    },
+    {
+      "id": "grafana_api_key",
+      "name": "Grafana Api Key",
+      "category": "secret_live",
+      "regex": "(?i)\\b(eyJrIjoi[A-Za-z0-9]{70,400}={0,3})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Identified a Grafana API key, which could compromise monitoring dashboards and sensitive data analytics.",
+      "mask": "redact"
+    },
+    {
+      "id": "grafana_cloud_api_token",
+      "name": "Grafana Cloud Api Token",
+      "category": "secret_live",
+      "regex": "(?i)\\b(glc_[A-Za-z0-9+/]{32,400}={0,3})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Found a Grafana cloud API token, risking unauthorized access to cloud-based monitoring services and data exposure.",
+      "mask": "redact"
+    },
+    {
+      "id": "grafana_service_account_token",
+      "name": "Grafana Service Account Token",
+      "category": "secret_live",
+      "regex": "(?i)\\b(glsa_[A-Za-z0-9]{32}_[A-Fa-f0-9]{8})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Discovered a Grafana service account token, posing a risk of compromised monitoring services and data integrity.",
+      "mask": "redact"
+    },
+    {
+      "id": "harness_api_key",
+      "name": "Harness Api Key",
+      "category": "secret_live",
+      "regex": "(?:pat|sat)\\.[a-zA-Z0-9_-]{22}\\.[a-zA-Z0-9]{24}\\.[a-zA-Z0-9]{20}",
+      "severity": "high",
+      "score": 40,
+      "reason": "Identified a Harness Access Token (PAT or SAT), risking unauthorized access to a Harness account.",
+      "mask": "redact"
+    },
+    {
+      "id": "hashicorp_tf_api_token",
+      "name": "Hashicorp Tf Api Token",
+      "category": "secret_live",
+      "regex": "(?i)[a-z0-9]{14}\\.(?-i:atlasv1)\\.[a-z0-9\\-_=]{60,70}",
+      "severity": "high",
+      "score": 40,
+      "reason": "Uncovered a HashiCorp Terraform user/org API token, which may lead to unauthorized infrastructure management and security breaches.",
+      "mask": "redact"
+    },
+    {
+      "id": "hashicorp_tf_password",
+      "name": "Hashicorp Tf Password",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:administrator_login_password|password)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}(\"[a-z0-9=_\\-]{8,20}\")(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Identified a HashiCorp Terraform password field, risking unauthorized infrastructure configuration and security breaches.",
+      "mask": "redact"
+    },
+    {
+      "id": "heroku_api_key",
+      "name": "Heroku Api Key",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:heroku)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Detected a Heroku API Key, potentially compromising cloud application deployments and operational security.",
+      "mask": "redact"
+    },
+    {
+      "id": "heroku_api_key_v2",
+      "name": "Heroku Api Key V2",
+      "category": "secret_live",
+      "regex": "\\b((HRKU-AA[0-9a-zA-Z_-]{58}))(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Detected a Heroku API Key, potentially compromising cloud application deployments and operational security.",
+      "mask": "redact"
+    },
+    {
+      "id": "hubspot_api_key",
+      "name": "Hubspot Api Key",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:hubspot)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Found a HubSpot API Token, posing a risk to CRM data integrity and unauthorized marketing operations.",
+      "mask": "redact"
+    },
+    {
+      "id": "huggingface_access_token",
+      "name": "Huggingface Access Token",
+      "category": "secret_live",
+      "regex": "\\b(hf_(?i:[a-z]{34}))(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Discovered a Hugging Face Access token, which could lead to unauthorized access to AI models and sensitive data.",
+      "mask": "redact"
+    },
+    {
+      "id": "huggingface_organization_api_token",
+      "name": "Huggingface Organization Api Token",
+      "category": "secret_live",
+      "regex": "\\b(api_org_(?i:[a-z]{34}))(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Uncovered a Hugging Face Organization API token, potentially compromising AI organization accounts and associated data.",
+      "mask": "redact"
+    },
+    {
+      "id": "infracost_api_token",
+      "name": "Infracost Api Token",
+      "category": "secret_live",
+      "regex": "\\b(ico-[a-zA-Z0-9]{32})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Detected an Infracost API Token, risking unauthorized access to cloud cost estimation tools and financial data.",
+      "mask": "redact"
+    },
+    {
+      "id": "intercom_api_key",
+      "name": "Intercom Api Key",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:intercom)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9=_\\-]{60})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Identified an Intercom API Token, which could compromise customer communication channels and data privacy.",
+      "mask": "redact"
+    },
+    {
+      "id": "jfrog_api_key",
+      "name": "Jfrog Api Key",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:jfrog|artifactory|bintray|xray)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{73})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Found a JFrog API Key, posing a risk of unauthorized access to software artifact repositories and build pipelines.",
+      "mask": "redact"
+    },
+    {
+      "id": "jfrog_identity_token",
+      "name": "Jfrog Identity Token",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:jfrog|artifactory|bintray|xray)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{64})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Discovered a JFrog Identity Token, potentially compromising access to JFrog services and sensitive software artifacts.",
+      "mask": "redact"
+    },
+    {
+      "id": "jwt_base64",
+      "name": "Jwt Base64",
+      "category": "secret_token",
+      "regex": "\\bZXlK(?:(?P<alg>aGJHY2lPaU)|(?P<apu>aGNIVWlPaU)|(?P<apv>aGNIWWlPaU)|(?P<aud>aGRXUWlPaU)|(?P<b64>aU5qUWlP)|(?P<crit>amNtbDBJanBi)|(?P<cty>amRIa2lPaU)|(?P<epk>bGNHc2lPbn)|(?P<enc>bGJtTWlPaU)|(?P<jku>cWEzVWlPaU)|(?P<jwk>cWQyc2lPb)|(?P<iss>cGMzTWlPaU)|(?P<iv>cGRpSTZJ)|(?P<kid>cmFXUWlP)|(?P<key_ops>clpYbGZiM0J6SWpwY)|(?P<kty>cmRIa2lPaUp)|(?P<nonce>dWIyNWpaU0k2)|(?P<p2c>d01tTWlP)|(?P<p2s>d01uTWlPaU)|(?P<ppt>d2NIUWlPaU)|(?P<sub>emRXSWlPaU)|(?P<svt>emRuUWlP)|(?P<tag>MFlXY2lPaU)|(?P<typ>MGVYQWlPaUp)|(?P<url>MWNtd2l)|(?P<use>MWMyVWlPaUp)|(?P<ver>MlpYSWlPaU)|(?P<version>MlpYSnphVzl1SWpv)|(?P<x>NElqb2)|(?P<x5c>NE5XTWlP)|(?P<x5t>NE5YUWlPaU)|(?P<x5ts256>NE5YUWpVekkxTmlJNkl)|(?P<x5u>NE5YVWlPaU)|(?P<zip>NmFYQWlPaU))[a-zA-Z0-9\\/\\\\_+\\-\\r\\n]{40,}={0,2}",
+      "severity": "medium",
+      "score": 20,
+      "reason": "Detected a Base64-encoded JSON Web Token, posing a risk of exposing encoded authentication and data exchange information.",
+      "mask": "prefix"
+    },
+    {
+      "id": "kraken_access_token",
+      "name": "Kraken Access Token",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:kraken)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9\\/=_\\+\\-]{80,90})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Identified a Kraken Access Token, potentially compromising cryptocurrency trading accounts and financial security.",
+      "mask": "redact"
+    },
+    {
+      "id": "kubernetes_secret_yaml",
+      "name": "Kubernetes Secret Yaml",
+      "category": "secret_live",
+      "regex": "(?i)(?:\\bkind:[ \\t]*[\"']?\\bsecret\\b[\"']?(?s:.){0,200}?\\bdata:(?s:.){0,100}?\\s+([\\w.-]+:(?:[ \\t]*(?:\\||>[-+]?)\\s+)?[ \\t]*(?:[\"']?[a-z0-9+/]{10,}={0,3}[\"']?|\\{\\{[ \\t\\w\"|$:=,.-]+}}|\"\"|''))|\\bdata:(?s:.){0,100}?\\s+([\\w.-]+:(?:[ \\t]*(?:\\||>[-+]?)\\s+)?[ \\t]*(?:[\"']?[a-z0-9+/]{10,}={0,3}[\"']?|\\{\\{[ \\t\\w\"|$:=,.-]+}}|\"\"|''))(?s:.){0,200}?\\bkind:[ \\t]*[\"']?\\bsecret\\b[\"']?)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Possible Kubernetes Secret detected, posing a risk of leaking credentials/tokens from your deployments",
+      "mask": "redact"
+    },
+    {
+      "id": "kucoin_access_token",
+      "name": "Kucoin Access Token",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:kucoin)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-f0-9]{24})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Found a Kucoin Access Token, risking unauthorized access to cryptocurrency exchange services and transactions.",
+      "mask": "redact"
+    },
+    {
+      "id": "kucoin_secret_key",
+      "name": "Kucoin Secret Key",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:kucoin)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Discovered a Kucoin Secret Key, which could lead to compromised cryptocurrency operations and financial data breaches.",
+      "mask": "redact"
+    },
+    {
+      "id": "launchdarkly_access_token",
+      "name": "Launchdarkly Access Token",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:launchdarkly)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9=_\\-]{40})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Uncovered a Launchdarkly Access Token, potentially compromising feature flag management and application functionality.",
+      "mask": "redact"
+    },
+    {
+      "id": "linear_client_secret",
+      "name": "Linear Client Secret",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:linear)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-f0-9]{32})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Identified a Linear Client Secret, which may compromise secure integrations and sensitive project management data.",
+      "mask": "redact"
+    },
+    {
+      "id": "linkedin_client_id",
+      "name": "Linkedin Client Id",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:linked[_-]?in)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{14})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Found a LinkedIn Client ID, risking unauthorized access to LinkedIn integrations and professional data exposure.",
+      "mask": "redact"
+    },
+    {
+      "id": "linkedin_client_secret",
+      "name": "Linkedin Client Secret",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:linked[_-]?in)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{16})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Discovered a LinkedIn Client secret, potentially compromising LinkedIn application integrations and user data.",
+      "mask": "redact"
+    },
+    {
+      "id": "lob_api_key",
+      "name": "Lob Api Key",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:lob)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}((live|test)_[a-f0-9]{35})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Uncovered a Lob API Key, which could lead to unauthorized access to mailing and address verification services.",
+      "mask": "redact"
+    },
+    {
+      "id": "lob_pub_api_key",
+      "name": "Lob Pub Api Key",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:lob)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}((test|live)_pub_[a-f0-9]{31})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Detected a Lob Publishable API Key, posing a risk of exposing mail and print service integrations.",
+      "mask": "redact"
+    },
+    {
+      "id": "looker_client_id",
+      "name": "Looker Client Id",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:looker)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{20})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Found a Looker Client ID, risking unauthorized access to a Looker account and exposing sensitive data.",
+      "mask": "redact"
+    },
+    {
+      "id": "looker_client_secret",
+      "name": "Looker Client Secret",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:looker)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{24})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Found a Looker Client Secret, risking unauthorized access to a Looker account and exposing sensitive data.",
+      "mask": "redact"
+    },
+    {
+      "id": "mailchimp_api_key",
+      "name": "Mailchimp Api Key",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:MailchimpSDK.initialize|mailchimp)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-f0-9]{32}-us\\d\\d)(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Identified a Mailchimp API key, potentially compromising email marketing campaigns and subscriber data.",
+      "mask": "redact"
+    },
+    {
+      "id": "mailgun_private_api_token",
+      "name": "Mailgun Private Api Token",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:mailgun)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}(key-[a-f0-9]{32})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Found a Mailgun private API token, risking unauthorized email service operations and data breaches.",
+      "mask": "redact"
+    },
+    {
+      "id": "mailgun_pub_key",
+      "name": "Mailgun Pub Key",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:mailgun)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}(pubkey-[a-f0-9]{32})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Discovered a Mailgun public validation key, which could expose email verification processes and associated data.",
+      "mask": "redact"
+    },
+    {
+      "id": "mailgun_signing_key",
+      "name": "Mailgun Signing Key",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:mailgun)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-h0-9]{32}-[a-h0-9]{8}-[a-h0-9]{8})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Uncovered a Mailgun webhook signing key, potentially compromising email automation and data integrity.",
+      "mask": "redact"
+    },
+    {
+      "id": "mapbox_api_token",
+      "name": "Mapbox Api Token",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:mapbox)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}(pk\\.[a-z0-9]{60}\\.[a-z0-9]{22})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Detected a MapBox API token, posing a risk to geospatial services and sensitive location data exposure.",
+      "mask": "redact"
+    },
+    {
+      "id": "mattermost_access_token",
+      "name": "Mattermost Access Token",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:mattermost)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{26})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Identified a Mattermost Access Token, which may compromise team communication channels and data privacy.",
+      "mask": "redact"
+    },
+    {
+      "id": "maxmind_license_key",
+      "name": "Maxmind License Key",
+      "category": "secret_live",
+      "regex": "\\b([A-Za-z0-9]{6}_[A-Za-z0-9]{29}_mmk)(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Discovered a potential MaxMind license key.",
+      "mask": "redact"
+    },
+    {
+      "id": "messagebird_api_token",
+      "name": "Messagebird Api Token",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:message[_-]?bird)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{25})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Found a MessageBird API token, risking unauthorized access to communication platforms and message data.",
+      "mask": "redact"
+    },
+    {
+      "id": "messagebird_client_id",
+      "name": "Messagebird Client Id",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:message[_-]?bird)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Discovered a MessageBird client ID, potentially compromising API integrations and sensitive communication data.",
+      "mask": "redact"
+    },
+    {
+      "id": "microsoft_teams_webhook",
+      "name": "Microsoft Teams Webhook",
+      "category": "secret_live",
+      "regex": "https://[a-z0-9]+\\.webhook\\.office\\.com/webhookb2/[a-z0-9]{8}-([a-z0-9]{4}-){3}[a-z0-9]{12}@[a-z0-9]{8}-([a-z0-9]{4}-){3}[a-z0-9]{12}/IncomingWebhook/[a-z0-9]{32}/[a-z0-9]{8}-([a-z0-9]{4}-){3}[a-z0-9]{12}",
+      "severity": "high",
+      "score": 40,
+      "reason": "Uncovered a Microsoft Teams Webhook, which could lead to unauthorized access to team collaboration tools and data leaks.",
+      "mask": "redact"
+    },
+    {
+      "id": "netlify_access_token",
+      "name": "Netlify Access Token",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:netlify)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9=_\\-]{40,46})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Detected a Netlify Access Token, potentially compromising web hosting services and site management.",
+      "mask": "redact"
+    },
+    {
+      "id": "new_relic_browser_api_token",
+      "name": "New Relic Browser Api Token",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:new-relic|newrelic|new_relic)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}(NRJS-[a-f0-9]{19})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Identified a New Relic ingest browser API token, risking unauthorized access to application performance data and analytics.",
+      "mask": "redact"
+    },
+    {
+      "id": "new_relic_insert_key",
+      "name": "New Relic Insert Key",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:new-relic|newrelic|new_relic)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}(NRII-[a-z0-9-]{32})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Discovered a New Relic insight insert key, compromising data injection into the platform.",
+      "mask": "redact"
+    },
+    {
+      "id": "new_relic_user_api_id",
+      "name": "New Relic User Api Id",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:new-relic|newrelic|new_relic)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{64})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Found a New Relic user API ID, posing a risk to application monitoring services and data integrity.",
+      "mask": "redact"
+    },
+    {
+      "id": "new_relic_user_api_key",
+      "name": "New Relic User Api Key",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:new-relic|newrelic|new_relic)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}(NRAK-[a-z0-9]{27})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Discovered a New Relic user API Key, which could lead to compromised application insights and performance monitoring.",
+      "mask": "redact"
+    },
+    {
+      "id": "notion_api_token",
+      "name": "Notion Api Token",
+      "category": "secret_live",
+      "regex": "\\b(ntn_[0-9]{11}[A-Za-z0-9]{32}[A-Za-z0-9]{3})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Notion API token",
+      "mask": "redact"
+    },
+    {
+      "id": "npm_access_token",
+      "name": "Npm Access Token",
+      "category": "secret_live",
+      "regex": "(?i)\\b(npm_[a-z0-9]{36})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Uncovered an npm access token, potentially compromising package management and code repository access.",
+      "mask": "redact"
+    },
+    {
+      "id": "nuget_config_password",
+      "name": "Nuget Config Password",
+      "category": "secret_live",
+      "regex": "(?i)<add key=\\\"(?:(?:ClearText)?Password)\\\"\\s*value=\\\"(.{8,})\\\"\\s*/>",
+      "severity": "high",
+      "score": 40,
+      "reason": "Identified a password within a Nuget config file, potentially compromising package management access.",
+      "mask": "redact"
+    },
+    {
+      "id": "nytimes_access_token",
+      "name": "Nytimes Access Token",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:nytimes|new-york-times,|newyorktimes)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9=_\\-]{32})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Detected a Nytimes Access Token, risking unauthorized access to New York Times APIs and content services.",
+      "mask": "redact"
+    },
+    {
+      "id": "octopus_deploy_api_key",
+      "name": "Octopus Deploy Api Key",
+      "category": "secret_live",
+      "regex": "\\b(API-[A-Z0-9]{26})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Discovered a potential Octopus Deploy API key, risking application deployments and operational security.",
+      "mask": "redact"
+    },
+    {
+      "id": "okta_access_token",
+      "name": "Okta Access Token",
+      "category": "secret_live",
+      "regex": "[\\w.-]{0,50}?(?i:[\\w.-]{0,50}?(?:(?-i:[Oo]kta|OKTA))(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3})(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}(00[\\w=\\-]{40})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Identified an Okta Access Token, which may compromise identity management services and user authentication data.",
+      "mask": "redact"
+    },
+    {
+      "id": "openai_api_key",
+      "name": "Openai Api Key",
+      "category": "secret_live",
+      "regex": "\\b(sk-(?:proj|svcacct|admin)-(?:[A-Za-z0-9_-]{74}|[A-Za-z0-9_-]{58})T3BlbkFJ(?:[A-Za-z0-9_-]{74}|[A-Za-z0-9_-]{58})\\b|sk-[a-zA-Z0-9]{20}T3BlbkFJ[a-zA-Z0-9]{20})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Found an OpenAI API Key, posing a risk of unauthorized access to AI services and data manipulation.",
+      "mask": "redact"
+    },
+    {
+      "id": "perplexity_api_key",
+      "name": "Perplexity Api Key",
+      "category": "secret_live",
+      "regex": "\\b(pplx-[a-zA-Z0-9]{48})(?:[\\x60'\"\\s;]|\\\\[nr]|$|\\b)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Detected a Perplexity API key, which could lead to unauthorized access to Perplexity AI services and data exposure.",
+      "mask": "redact"
+    },
+    {
+      "id": "plaid_api_token",
+      "name": "Plaid Api Token",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:plaid)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}(access-(?:sandbox|development|production)-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Discovered a Plaid API Token, potentially compromising financial data aggregation and banking services.",
+      "mask": "redact"
+    },
+    {
+      "id": "plaid_client_id",
+      "name": "Plaid Client Id",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:plaid)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{24})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Uncovered a Plaid Client ID, which could lead to unauthorized financial service integrations and data breaches.",
+      "mask": "redact"
+    },
+    {
+      "id": "plaid_secret_key",
+      "name": "Plaid Secret Key",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:plaid)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{30})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Detected a Plaid Secret key, risking unauthorized access to financial accounts and sensitive transaction data.",
+      "mask": "redact"
+    },
+    {
+      "id": "planetscale_oauth_token",
+      "name": "Planetscale Oauth Token",
+      "category": "secret_live",
+      "regex": "\\b(pscale_oauth_[\\w=\\.-]{32,64})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Found a PlanetScale OAuth token, posing a risk to database access control and sensitive data integrity.",
+      "mask": "redact"
+    },
+    {
+      "id": "prefect_api_token",
+      "name": "Prefect Api Token",
+      "category": "secret_live",
+      "regex": "\\b(pnu_[a-zA-Z0-9]{36})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Detected a Prefect API token, risking unauthorized access to workflow management and automation services.",
+      "mask": "redact"
+    },
+    {
+      "id": "private_key",
+      "name": "Private Key",
+      "category": "secret_live",
+      "regex": "(?i)-----BEGIN[ A-Z0-9_-]{0,100}PRIVATE KEY(?: BLOCK)?-----[\\s\\S-]{64,}?KEY(?: BLOCK)?-----",
+      "severity": "high",
+      "score": 45,
+      "reason": "Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "mask": "redact"
+    },
+    {
+      "id": "privateai_api_token",
+      "name": "Privateai Api Token",
+      "category": "secret_live",
+      "regex": "[\\w.-]{0,50}?(?i:[\\w.-]{0,50}?(?:private[_-]?ai)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3})(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{32})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Identified a PrivateAI Token, posing a risk of unauthorized access to AI services and data manipulation.",
+      "mask": "redact"
+    },
+    {
+      "id": "pulumi_api_token",
+      "name": "Pulumi Api Token",
+      "category": "secret_live",
+      "regex": "\\b(pul-[a-f0-9]{40})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Found a Pulumi API token, posing a risk to infrastructure as code services and cloud resource management.",
+      "mask": "redact"
+    },
+    {
+      "id": "pypi_upload_token",
+      "name": "Pypi Upload Token",
+      "category": "secret_live",
+      "regex": "pypi-AgEIcHlwaS5vcmc[\\w-]{50,1000}",
+      "severity": "high",
+      "score": 40,
+      "reason": "Discovered a PyPI upload token, potentially compromising Python package distribution and repository integrity.",
+      "mask": "redact"
+    },
+    {
+      "id": "rapidapi_access_token",
+      "name": "Rapidapi Access Token",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:rapidapi)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9_-]{50})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Uncovered a RapidAPI Access Token, which could lead to unauthorized access to various APIs and data services.",
+      "mask": "redact"
+    },
+    {
+      "id": "readme_api_token",
+      "name": "Readme Api Token",
+      "category": "secret_live",
+      "regex": "\\b(rdme_[a-z0-9]{70})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Detected a Readme API token, risking unauthorized documentation management and content exposure.",
+      "mask": "redact"
+    },
+    {
+      "id": "rubygems_api_token",
+      "name": "Rubygems Api Token",
+      "category": "secret_live",
+      "regex": "\\b(rubygems_[a-f0-9]{48})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Identified a Rubygem API token, potentially compromising Ruby library distribution and package management.",
+      "mask": "redact"
+    },
+    {
+      "id": "scalingo_api_token",
+      "name": "Scalingo Api Token",
+      "category": "secret_live",
+      "regex": "\\b(tk-us-[\\w-]{48})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Found a Scalingo API token, posing a risk to cloud platform services and application deployment security.",
+      "mask": "redact"
+    },
+    {
+      "id": "sendbird_access_id",
+      "name": "Sendbird Access Id",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:sendbird)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Discovered a Sendbird Access ID, which could compromise chat and messaging platform integrations.",
+      "mask": "redact"
+    },
+    {
+      "id": "sendbird_access_token",
+      "name": "Sendbird Access Token",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:sendbird)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-f0-9]{40})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Uncovered a Sendbird Access Token, potentially risking unauthorized access to communication services and user data.",
+      "mask": "redact"
+    },
+    {
+      "id": "sentry_access_token",
+      "name": "Sentry Access Token",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:sentry)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-f0-9]{64})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Found a Sentry.io Access Token (old format), risking unauthorized access to error tracking services and sensitive application data.",
+      "mask": "redact"
+    },
+    {
+      "id": "sentry_user_token",
+      "name": "Sentry User Token",
+      "category": "secret_live",
+      "regex": "\\b(sntryu_[a-f0-9]{64})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Found a Sentry.io User Token, risking unauthorized access to error tracking services and sensitive application data.",
+      "mask": "redact"
+    },
+    {
+      "id": "settlemint_application_access_token",
+      "name": "Settlemint Application Access Token",
+      "category": "secret_live",
+      "regex": "\\b(sm_aat_[a-zA-Z0-9]{16})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Found a Settlemint Application Access Token.",
+      "mask": "redact"
+    },
+    {
+      "id": "settlemint_personal_access_token",
+      "name": "Settlemint Personal Access Token",
+      "category": "secret_live",
+      "regex": "\\b(sm_pat_[a-zA-Z0-9]{16})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Found a Settlemint Personal Access Token.",
+      "mask": "redact"
+    },
+    {
+      "id": "settlemint_service_access_token",
+      "name": "Settlemint Service Access Token",
+      "category": "secret_live",
+      "regex": "\\b(sm_sat_[a-zA-Z0-9]{16})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Found a Settlemint Service Access Token.",
+      "mask": "redact"
+    },
+    {
+      "id": "shippo_api_token",
+      "name": "Shippo Api Token",
+      "category": "secret_live",
+      "regex": "\\b(shippo_(?:live|test)_[a-fA-F0-9]{40})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Discovered a Shippo API token, potentially compromising shipping services and customer order data.",
+      "mask": "redact"
+    },
+    {
+      "id": "shopify_access_token",
+      "name": "Shopify Access Token",
+      "category": "secret_live",
+      "regex": "shpat_[a-fA-F0-9]{32}",
+      "severity": "high",
+      "score": 40,
+      "reason": "Uncovered a Shopify access token, which could lead to unauthorized e-commerce platform access and data breaches.",
+      "mask": "redact"
+    },
+    {
+      "id": "shopify_custom_access_token",
+      "name": "Shopify Custom Access Token",
+      "category": "secret_live",
+      "regex": "shpca_[a-fA-F0-9]{32}",
+      "severity": "high",
+      "score": 40,
+      "reason": "Detected a Shopify custom access token, potentially compromising custom app integrations and e-commerce data security.",
+      "mask": "redact"
+    },
+    {
+      "id": "shopify_private_app_access_token",
+      "name": "Shopify Private App Access Token",
+      "category": "secret_live",
+      "regex": "shppa_[a-fA-F0-9]{32}",
+      "severity": "high",
+      "score": 40,
+      "reason": "Identified a Shopify private app access token, risking unauthorized access to private app data and store operations.",
+      "mask": "redact"
+    },
+    {
+      "id": "shopify_shared_secret",
+      "name": "Shopify Shared Secret",
+      "category": "secret_live",
+      "regex": "shpss_[a-fA-F0-9]{32}",
+      "severity": "high",
+      "score": 40,
+      "reason": "Found a Shopify shared secret, posing a risk to application authentication and e-commerce platform security.",
+      "mask": "redact"
+    },
+    {
+      "id": "sidekiq_secret",
+      "name": "Sidekiq Secret",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:BUNDLE_ENTERPRISE__CONTRIBSYS__COM|BUNDLE_GEMS__CONTRIBSYS__COM)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-f0-9]{8}:[a-f0-9]{8})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Discovered a Sidekiq Secret, which could lead to compromised background job processing and application data breaches.",
+      "mask": "redact"
+    },
+    {
+      "id": "sidekiq_sensitive_url",
+      "name": "Sidekiq Sensitive Url",
+      "category": "secret_live",
+      "regex": "(?i)\\bhttps?://([a-f0-9]{8}:[a-f0-9]{8})@(?:gems.contribsys.com|enterprise.contribsys.com)(?:[\\/|\\#|\\?|:]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Uncovered a Sidekiq Sensitive URL, potentially exposing internal job queues and sensitive operation details.",
+      "mask": "redact"
+    },
+    {
+      "id": "slack_app_token",
+      "name": "Slack App Token",
+      "category": "secret_live",
+      "regex": "(?i)xapp-\\d-[A-Z0-9]+-\\d+-[a-z0-9]+",
+      "severity": "high",
+      "score": 40,
+      "reason": "Detected a Slack App-level token, risking unauthorized access to Slack applications and workspace data.",
+      "mask": "redact"
+    },
+    {
+      "id": "slack_bot_token",
+      "name": "Slack Bot Token",
+      "category": "secret_live",
+      "regex": "xoxb-[0-9]{10,13}-[0-9]{10,13}[a-zA-Z0-9-]*",
+      "severity": "high",
+      "score": 40,
+      "reason": "Identified a Slack Bot token, which may compromise bot integrations and communication channel security.",
+      "mask": "redact"
+    },
+    {
+      "id": "slack_config_access_token",
+      "name": "Slack Config Access Token",
+      "category": "secret_live",
+      "regex": "(?i)xoxe.xox[bp]-\\d-[A-Z0-9]{163,166}",
+      "severity": "high",
+      "score": 40,
+      "reason": "Found a Slack Configuration access token, posing a risk to workspace configuration and sensitive data access.",
+      "mask": "redact"
+    },
+    {
+      "id": "slack_config_refresh_token",
+      "name": "Slack Config Refresh Token",
+      "category": "secret_live",
+      "regex": "(?i)xoxe-\\d-[A-Z0-9]{146}",
+      "severity": "high",
+      "score": 40,
+      "reason": "Discovered a Slack Configuration refresh token, potentially allowing prolonged unauthorized access to configuration settings.",
+      "mask": "redact"
+    },
+    {
+      "id": "slack_legacy_bot_token",
+      "name": "Slack Legacy Bot Token",
+      "category": "secret_live",
+      "regex": "xoxb-[0-9]{8,14}-[a-zA-Z0-9]{18,26}",
+      "severity": "high",
+      "score": 40,
+      "reason": "Uncovered a Slack Legacy bot token, which could lead to compromised legacy bot operations and data exposure.",
+      "mask": "redact"
+    },
+    {
+      "id": "slack_legacy_token",
+      "name": "Slack Legacy Token",
+      "category": "secret_live",
+      "regex": "xox[os]-\\d+-\\d+-\\d+-[a-fA-F\\d]+",
+      "severity": "high",
+      "score": 40,
+      "reason": "Detected a Slack Legacy token, risking unauthorized access to older Slack integrations and user data.",
+      "mask": "redact"
+    },
+    {
+      "id": "slack_legacy_workspace_token",
+      "name": "Slack Legacy Workspace Token",
+      "category": "secret_live",
+      "regex": "xox[ar]-(?:\\d-)?[0-9a-zA-Z]{8,48}",
+      "severity": "high",
+      "score": 40,
+      "reason": "Identified a Slack Legacy Workspace token, potentially compromising access to workspace data and legacy features.",
+      "mask": "redact"
+    },
+    {
+      "id": "slack_user_token",
+      "name": "Slack User Token",
+      "category": "secret_live",
+      "regex": "xox[pe](?:-[0-9]{10,13}){3}-[a-zA-Z0-9-]{28,34}",
+      "severity": "high",
+      "score": 40,
+      "reason": "Found a Slack User token, posing a risk of unauthorized user impersonation and data access within Slack workspaces.",
+      "mask": "redact"
+    },
+    {
+      "id": "slack_webhook_url",
+      "name": "Slack Webhook Url",
+      "category": "secret_live",
+      "regex": "(?:https?://)?hooks.slack.com/(?:services|workflows|triggers)/[A-Za-z0-9+/]{43,56}",
+      "severity": "high",
+      "score": 40,
+      "reason": "Discovered a Slack Webhook, which could lead to unauthorized message posting and data leakage in Slack channels.",
+      "mask": "redact"
+    },
+    {
+      "id": "snyk_api_token",
+      "name": "Snyk Api Token",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:snyk[_.-]?(?:(?:api|oauth)[_.-]?)?(?:key|token))(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Uncovered a Snyk API token, potentially compromising software vulnerability scanning and code security.",
+      "mask": "redact"
+    },
+    {
+      "id": "sonar_api_token",
+      "name": "Sonar Api Token",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:sonar[_.-]?(login|token))(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}((?:squ_|sqp_|sqa_)?[a-z0-9=_\\-]{40})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Uncovered a Sonar API token, potentially compromising software vulnerability scanning and code security.",
+      "mask": "redact"
+    },
+    {
+      "id": "sourcegraph_access_token",
+      "name": "Sourcegraph Access Token",
+      "category": "secret_live",
+      "regex": "(?i)\\b(\\b(sgp_(?:[a-fA-F0-9]{16}|local)_[a-fA-F0-9]{40}|sgp_[a-fA-F0-9]{40}|[a-fA-F0-9]{40})\\b)(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Sourcegraph is a code search and navigation engine.",
+      "mask": "redact"
+    },
+    {
+      "id": "square_access_token",
+      "name": "Square Access Token",
+      "category": "secret_live",
+      "regex": "\\b((?:EAAA|sq0atp-)[\\w-]{22,60})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Detected a Square Access Token, risking unauthorized payment processing and financial transaction exposure.",
+      "mask": "redact"
+    },
+    {
+      "id": "squarespace_access_token",
+      "name": "Squarespace Access Token",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:squarespace)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Identified a Squarespace Access Token, which may compromise website management and content control on Squarespace.",
+      "mask": "redact"
+    },
+    {
+      "id": "stripe_access_token",
+      "name": "Stripe Access Token",
+      "category": "secret_live",
+      "regex": "\\b((?:sk|rk)_(?:test|live|prod)_[a-zA-Z0-9]{10,99})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Found a Stripe Access Token, posing a risk to payment processing services and sensitive financial data.",
+      "mask": "redact"
+    },
+    {
+      "id": "sumologic_access_id",
+      "name": "Sumologic Access Id",
+      "category": "secret_live",
+      "regex": "[\\w.-]{0,50}?(?i:[\\w.-]{0,50}?(?:(?-i:[Ss]umo|SUMO))(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3})(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}(su[a-zA-Z0-9]{12})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Discovered a SumoLogic Access ID, potentially compromising log management services and data analytics integrity.",
+      "mask": "redact"
+    },
+    {
+      "id": "sumologic_access_token",
+      "name": "Sumologic Access Token",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:(?-i:[Ss]umo|SUMO))(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{64})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Uncovered a SumoLogic Access Token, which could lead to unauthorized access to log data and analytics insights.",
+      "mask": "redact"
+    },
+    {
+      "id": "telegram_bot_api_token",
+      "name": "Telegram Bot Api Token",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:telegr)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([0-9]{5,16}:(?-i:A)[a-z0-9_\\-]{34})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Detected a Telegram Bot API Token, risking unauthorized bot operations and message interception on Telegram.",
+      "mask": "redact"
+    },
+    {
+      "id": "travisci_access_token",
+      "name": "Travisci Access Token",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:travis)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{22})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Identified a Travis CI Access Token, potentially compromising continuous integration services and codebase security.",
+      "mask": "redact"
+    },
+    {
+      "id": "twilio_api_key",
+      "name": "Twilio Api Key",
+      "category": "secret_live",
+      "regex": "SK[0-9a-fA-F]{32}",
+      "severity": "high",
+      "score": 40,
+      "reason": "Found a Twilio API Key, posing a risk to communication services and sensitive customer interaction data.",
+      "mask": "redact"
+    },
+    {
+      "id": "twitch_api_token",
+      "name": "Twitch Api Token",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:twitch)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{30})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Discovered a Twitch API token, which could compromise streaming services and account integrations.",
+      "mask": "redact"
+    },
+    {
+      "id": "twitter_access_secret",
+      "name": "Twitter Access Secret",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:twitter)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{45})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Uncovered a Twitter Access Secret, potentially risking unauthorized Twitter integrations and data breaches.",
+      "mask": "redact"
+    },
+    {
+      "id": "twitter_access_token",
+      "name": "Twitter Access Token",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:twitter)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([0-9]{15,25}-[a-zA-Z0-9]{20,40})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Detected a Twitter Access Token, posing a risk of unauthorized account operations and social media data exposure.",
+      "mask": "redact"
+    },
+    {
+      "id": "twitter_api_key",
+      "name": "Twitter Api Key",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:twitter)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{25})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Identified a Twitter API Key, which may compromise Twitter application integrations and user data security.",
+      "mask": "redact"
+    },
+    {
+      "id": "twitter_api_secret",
+      "name": "Twitter Api Secret",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:twitter)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{50})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Found a Twitter API Secret, risking the security of Twitter app integrations and sensitive data access.",
+      "mask": "redact"
+    },
+    {
+      "id": "twitter_bearer_token",
+      "name": "Twitter Bearer Token",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:twitter)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}(A{22}[a-zA-Z0-9%]{80,100})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Discovered a Twitter Bearer Token, potentially compromising API access and data retrieval from Twitter.",
+      "mask": "redact"
+    },
+    {
+      "id": "typeform_api_token",
+      "name": "Typeform Api Token",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:typeform)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}(tfp_[a-z0-9\\-_\\.=]{59})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Uncovered a Typeform API token, which could lead to unauthorized survey management and data collection.",
+      "mask": "redact"
+    },
+    {
+      "id": "vault_batch_token",
+      "name": "Vault Batch Token",
+      "category": "secret_live",
+      "regex": "\\b(hvb\\.[\\w-]{138,300})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Detected a Vault Batch Token, risking unauthorized access to secret management services and sensitive data.",
+      "mask": "redact"
+    },
+    {
+      "id": "vault_service_token",
+      "name": "Vault Service Token",
+      "category": "secret_live",
+      "regex": "\\b((?:hvs\\.[\\w-]{90,120}|s\\.(?i:[a-z0-9]{24})))(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Identified a Vault Service Token, potentially compromising infrastructure security and access to sensitive credentials.",
+      "mask": "redact"
+    },
+    {
+      "id": "yandex_access_token",
+      "name": "Yandex Access Token",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:yandex)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}(t1\\.[A-Z0-9a-z_-]+[=]{0,2}\\.[A-Z0-9a-z_-]{86}[=]{0,2})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Found a Yandex Access Token, posing a risk to Yandex service integrations and user data privacy.",
+      "mask": "redact"
+    },
+    {
+      "id": "yandex_api_key",
+      "name": "Yandex Api Key",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:yandex)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}(AQVN[A-Za-z0-9_\\-]{35,38})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Discovered a Yandex API Key, which could lead to unauthorized access to Yandex services and data manipulation.",
+      "mask": "redact"
+    },
+    {
+      "id": "yandex_aws_access_token",
+      "name": "Yandex Aws Access Token",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:yandex)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}(YC[a-zA-Z0-9_\\-]{38})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Uncovered a Yandex AWS Access Token, potentially compromising cloud resource access and data security on Yandex Cloud.",
+      "mask": "redact"
+    },
+    {
+      "id": "zendesk_secret_key",
+      "name": "Zendesk Secret Key",
+      "category": "secret_live",
+      "regex": "(?i)[\\w.-]{0,50}?(?:zendesk)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{40})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
+      "severity": "high",
+      "score": 40,
+      "reason": "Detected a Zendesk Secret Key, risking unauthorized access to customer support services and sensitive ticketing data.",
+      "mask": "redact"
     }
   ]
 }

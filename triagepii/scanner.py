@@ -98,7 +98,16 @@ def scan_text(text: str, source: str, signatures: list[Signature], cfg: ScanConf
     for lineno, line in enumerate(text.splitlines(), start=1):
         line_findings: list[Finding] = []
 
-        named = find_named(line, signatures, source, lineno)
+        # spans of hashes/uuids on this line: no signature may match inside them
+        benign_spans = [
+            (s, e) for s, e, tok in entropy_candidates(line, cfg.entropy_min_length)
+            if is_benign_token(tok)
+        ]
+
+        named = [
+            f for f in find_named(line, signatures, source, lineno)
+            if not _overlaps(f.start, f.end, benign_spans)
+        ]
         line_findings.extend(named)
         named_spans = [(f.start, f.end) for f in named]
 
