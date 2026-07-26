@@ -29,6 +29,10 @@ back into TriageIQ.
 ## Run it
 
 ```bash
+# get the code:
+git clone https://github.com/Liberace1/TriagePII.git
+cd TriagePII
+
 # one command (creates a venv, installs, opens the web UI):
 bash setup.sh            # Linux / macOS / Git Bash
 .\setup.ps1              # Windows PowerShell

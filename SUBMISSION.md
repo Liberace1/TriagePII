@@ -24,6 +24,12 @@ drag-and-drop local web UI, and a synthetic sample corpus.
 **GitHub:** https://github.com/Liberace1/TriagePII
 **Demo video:** https://github.com/Liberace1/TriagePII/blob/main/TriagePII.mp4
 
-## Screenshot
+## Screenshots
 
-<!-- Add your screenshot here, e.g.:  ![TriagePII web UI](docs/screenshot.png)  -->
+Local web UI — drag-and-drop, masked by default:
+
+![TriagePII web UI home](docs/ui-home.png)
+
+Sample scan results — colour-coded verdicts, masked values, plain-English reasons:
+
+![TriagePII sample results](docs/ui-results.png)
