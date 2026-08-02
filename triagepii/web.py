@@ -18,8 +18,18 @@ from triagepii.scorer import FileScore, rank_worklist, score_file
 from triagepii.signatures import load_signatures
 
 MAX_UPLOAD = 25 * 1024 * 1024  # 25 MB cap
+# Only these text-based formats are accepted. Anything else is rejected before scanning:
+# the scanner reads files as UTF-8 text, so binaries/archives/PDFs produce garbage or noise.
+ACCEPTED_EXTS = (".log", ".csv", ".json", ".txt", ".env", ".eml")
+ACCEPTED_LABEL = ", ".join(ACCEPTED_EXTS)   # human-readable, e.g. ".log, .csv, ..."
+ACCEPTED_ATTR = ",".join(ACCEPTED_EXTS)     # for the <input accept="..."> attribute
 SAMPLES_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), os.pardir, "samples"))
 _SIGNATURES = load_signatures()
+
+
+def _is_accepted(filename: str) -> bool:
+    """True if the filename ends with an accepted extension (case-insensitive)."""
+    return filename.lower().endswith(ACCEPTED_EXTS)
 
 VERDICT_COLOR = {
     "CRITICAL": "#ff4d4f",
@@ -123,8 +133,8 @@ def render_index(message: str = "") -> bytes:
         "<form class='card' method='POST' action='/scan' enctype='multipart/form-data' id='f'>"
         "<div class='drop' id='drop'>"
         "<h3>Drop files or logs here to scan for exposed PII &amp; secrets</h3>"
-        "<p>or click to browse &middot; .log, .csv, .json, .txt, .env, .eml &hellip; (multiple allowed)</p>"
-        "<input id='file' name='file' type='file' multiple style='display:none'>"
+        f"<p>or click to browse &middot; accepted types: {ACCEPTED_LABEL} &middot; multiple allowed</p>"
+        f"<input id='file' name='file' type='file' accept='{ACCEPTED_ATTR}' multiple style='display:none'>"
         "</div>"
         "<div class='opt'>"
         "<label><input type='checkbox' name='unmask' value='1'> reveal raw values (unmask) &mdash; only if you must verify/revoke</label>"
@@ -289,6 +299,16 @@ class Handler(BaseHTTPRequestHandler):
         files, fields = _parse_multipart(body, self.headers.get("Content-Type", ""))
         if not files:
             self._send(render_index("No file was received. Please choose a file to scan."))
+            return
+        # Reject unsupported types server-side (the browser accept= filter is bypassable
+        # via drag-drop or a crafted request, so this is the real enforcement).
+        rejected = [fn for fn, _ in files if not _is_accepted(fn)]
+        if rejected:
+            shown = ", ".join(rejected[:5])
+            more = f" (+{len(rejected) - 5} more)" if len(rejected) > 5 else ""
+            self._send(render_index(
+                f"Unsupported file type: {shown}{more}. Accepted types are: {ACCEPTED_LABEL}."
+            ))
             return
         unmask = fields.get("unmask") in ("1", "on", "true")
         cfg = ScanConfig(mask=not unmask)

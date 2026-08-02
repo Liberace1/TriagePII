@@ -54,6 +54,11 @@ masked, colour-coded worklist as the CLI. It stays masked in the browser too:
 raw values appear only if you tick *reveal raw values*, which shows a warning
 banner, and uploads are scanned in memory, never written to disk.
 
+**Accepted file types:** `.log`, `.csv`, `.json`, `.txt`, `.env`, `.eml` (text
+formats only). The page lists these, the browse dialog filters to them, and the
+server rejects anything else — the scanner reads files as UTF-8 text, so
+binaries, archives, and PDFs are not supported.
+
 ## Usage
 
 ```
